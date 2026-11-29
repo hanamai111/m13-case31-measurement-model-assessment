@@ -190,7 +190,7 @@ ave_package
 
 The lecture approach uses `compRelSEM()` with tau-equivalence and observed composite variance for alpha, and defaults for congeneric composite reliability. The raw alpha estimates agree with direct covariance-based alpha on these cases. Alpha assumes conditions such as uncorrelated errors and essentially tau-equivalent items for the usual reliability interpretation. Raw alpha and lecture CR use the items' score units. Standardized CR uses squared sums of standardized loadings and model residual variances. The two CR definitions therefore weight these mixed-format items differently.
 
-For standardized CR, the numerator is the squared sum of standardized loadings, and the denominator adds the summed standardized residual variances. Standardized AVE divides summed squared loadings by that sum plus summed residual variance. The denominator equals the number of indicators in this specification. For a score-interpretation sensitivity check, the keyed columns align Q10, Q11 and Q12 so that favorable responses have the higher direction. The CFA inputs remain as specified. Q9r retains its supplied direction. The keyed operational estimates improve but remain far below .70. These numbers do not support constructing a common operational score. Employee alpha and CR are near .85–.86, and standardized AVE exceeds .50. Employee convergence appears substantially better, qualified by the joint model's global misfit and local residual discrepancies. Operations averages only about 13% explained indicator variance. Low AVE and uneven loadings suggest weak convergence and differing content domains. The package AVE on model-implied raw variances differs slightly because its variance weighting is different from the equally weighted mean of standardized squared loadings demonstrated in class.
+For standardized CR, the numerator is the squared sum of standardized loadings, and the denominator adds the summed standardized residual variances. Standardized AVE divides summed squared loadings by that sum plus summed residual variance. The denominator equals the number of indicators in this specification. For a score-interpretation sensitivity check, the keyed columns align Q10, Q11 and Q12 so that favorable responses have the higher direction. The CFA inputs remain as specified. Reversing a latent factor would change every loading sign on that factor and the sign of its correlation with the other factor. Direction-aligning individual items instead changes the score weights for Q10, Q11 and Q12. Q10 and Q11 have negative loadings in the observed score direction. Q12’s near-zero positive loading is still aligned by its codebook direction, independently of the estimate. Q9r retains its supplied direction. Squaring the loadings makes AVE invariant to item sign changes. The signed sum of loadings means CR can change when the weights of selected items change. The keyed operational estimates improve but remain far below .70. These numbers do not support constructing a common operational score. Employee alpha and CR are near .85–.86, and standardized AVE exceeds .50. Employee convergence appears substantially better, qualified by the joint model's global misfit and local residual discrepancies. Operations averages only about 13% explained indicator variance. Low AVE and uneven loadings suggest weak convergence and differing content domains. Part 2 demonstrates `compRelSEM()` for alpha and CR (approximately 3:02–3:08), `semTools::AVE()` (3:14), and the mean of squared standardized loadings (3:25). The package calculation shown here explicitly sets `obs.var = FALSE` and uses the model-implied raw-score variances. It weights higher-variance items more heavily than the mean of standardized squared loadings. The two AVE calculations support the same substantive conclusion.
 
 ## Discriminant validity
 
@@ -208,10 +208,11 @@ Supplementary traditional HTMT uses absolute Pearson correlations and the same l
 ```{r}
 cat(constrained_model)
 kable(comparison, digits = 4)
-unity_comparison
+data.frame(Change_in_chisq = unname(fitMeasures(fit_unity, "chisq") - fitMeasures(fit, "chisq")),
+           Change_in_df = unname(fitMeasures(fit_unity, "df") - fitMeasures(fit, "df")))
 ```
 
-As in the lecture, I constrained the correlation to one with both latent variances fixed at one. This uses the same observations and indicators. Its discrepancy increases by about 6.55. The ordinary difference p-value is printed to reproduce the demonstration, but perfect correlation is on the boundary and makes the latent covariance singular, as the eigenvalue check shows. The usual regular chi-square reference is therefore only descriptive here. The constrained fit is a diagnostic of perfect overlap. Separate-factor reliability and validity have no distinct-factor interpretation under that constraint. Neither this comparison nor HTMT repairs the original measurement misfit.
+As in the lecture, I constrained the correlation to one with both latent variances fixed at one. This uses the same observations and indicators. Its discrepancy increases by about 6.55. Perfect correlation lies on the boundary and makes the latent covariance singular, as the eigenvalue check shows. The discrepancy and degrees-of-freedom changes are reported descriptively. I do not use an ordinary chi-square difference p-value for inference. The constrained fit is a diagnostic of perfect overlap. Separate-factor reliability and validity have no distinct-factor interpretation under that constraint. Neither this comparison nor HTMT repairs the original measurement misfit.
 
 ## Local diagnostics and interpretation
 
@@ -224,7 +225,7 @@ The largest operational residual correlations include loan-processing speed with
 
 ## Practice and application
 
-The verified Canvas M13 page specifies an exact-text rule for a required question set. Its observable steps are grouped below by task. The Realistic Ads recording also contains demonstrations and exercises for its own project. The inventory distinguishes those from Case 31. The linked pages and the module listing did not expose a separate written M13 question set. Thus zero standalone required questions were verified, and three groups of Canvas M13 tasks were answered.
+The [M13 instructions](https://canvas.cpp.edu/courses/143274/modules/items/5573740) ask for instructor-provided practice questions with responses and exact wording when a required set is provided. The [graded M13 record](https://canvas.cpp.edu/courses/143274/assignments/1563912) directs students to those instructions. The [Week 13 clarification](https://canvas.cpp.edu/courses/143274/modules/items/5633326) says the Case 31 M13 assignment was not covered in class. The two oral prompts below concern the Realistic Ads project. Neither prompt could be verified as a standalone required question for the current Case 31 submission. The three headings below paraphrase the Canvas Case 31 tasks.
 
 ### Canvas M13 applied tasks
 
@@ -242,7 +243,13 @@ The alpha, CR, AVE, factor-correlation and diagnostic comparisons above collecti
 
 ### Realistic Ads demonstration exercises
 
-At approximately 2:21–2:23 in Part 2, Dr. Jung asks learners to fit the six civic-consciousness items separately and inspect the specification step by step. At approximately 3:44–3:46, he asks learners to repeat the discriminant validity exercise using the original Model 1-1. These are paraphrased demonstration prompts. Their data and full model syntax were not verified from a downloadable Realistic Ads project archive, so their numerical answers are unavailable. The corresponding methods are applied to Case 31 above: retain the original model, inspect item coherence, and assess empirically distinguishable factors through AVE, correlation and the constrained diagnostic. The Realistic Ads exercises are distinct from the required Case 31 model.
+**Civic consciousness, Part 2 at 2:21:34–2:23:06.** Dr. Jung calls the exercise an assignment and says, “you could start with six items and go, step by step” (caption excerpt, 2:22:49–2:22:52). In context, he asks learners to evaluate the six civic-consciousness items in their own measurement model.
+
+**Conceptual answer.** Fit one reflective factor to the six original indicators, using the original coding and sample rules. Set a marker loading or fix the factor variance. Then examine convergence, standardized loadings, residuals and overall fit. Thin arrows suggest weak estimated relationships in the original diagram, so inspect the individual loadings and item content before changing the specification. Compare any revised solution with the six-item baseline while accounting for changes in item coverage. The exact six-variable syntax, input data and a worked six-item solution were not verified.
+
+**Discriminant validity, Part 2 at 3:44:00–3:46:39.** Dr. Jung says, “let's use this model, 1-1 instead of here 1-2, that's what we used” (caption excerpt, 3:44:25–3:44:42). He asks learners to repeat the discriminant-validity analysis with the original model and summarize the findings. At the end he says he will write more on the submission side.
+
+**Conceptual answer.** Refit original Model 1-1 on the intended Realistic Ads sample. Compute each construct’s AVE, compare it with squared latent correlations, and examine the confidence bounds of any high correlations. For a suspect pair, retain the original items, data and estimator, identify both factors with unit variances, and constrain their covariance to one. Compare fit and inspect the singular latent covariance under this constraint. The reference distribution requires special care at the boundary. The comparison demonstrated earlier in the recording uses Model 1-2, so its output cannot establish the result for Model 1-1. Complete Model 1-1 syntax, a matching dataset, and a worked Model 1-1 answer were not verified.
 
 ## Conclusion
 
@@ -268,7 +275,24 @@ Authorized readers can obtain `Case 31 Data_efcu_1.sav` from the [raw file listi
 
 ### Lecture and source coverage
 
-I read the three required Canvas pages, assignment record, Week 13 clarification and Case 31 references. The printed questionnaire was checked against Exhibits 31.1–31.2. The course key treats the R4c/Q10 version as Q10r. The primary CFA follows the M13 specification with raw Q10. The Kaltura transcript cue lists span the start through 1:00:27 and 3:46:39. I searched both and reviewed targeted excerpts on fit, scaling, modification indices, reliability, convergent validity, the AVE/correlation criterion, and the unity comparison. I inspected Part 1 near 53:06 for fit interpretation and Part 2 near 3:03:27 for alpha and 3:44:42 for the closing demonstration. The recordings were not watched continuously. The automated captions contain transcription errors. The associated CCIDM workshop site and its public slide source were also inspected. A separately distributed script for the two assigned Realistic Ads recordings, standalone written exercise sheet, and exact wording for the two oral demonstration exercises were not verified.
+I reviewed the two available Kaltura transcript panels and targeted captioned excerpts. Part 1 exposes 696 parsed cues from 00:03 through 1:00:27, and Part 2 exposes 2,530 from the start through 3:46:39. I searched the available tracks for assignments, materials and method instructions. I inspected Part 1 near 44:32 and 53:06 and Part 2 near 19:39, 2:22:47, 3:03:27, 3:40:24 and 3:44:42. The recordings were not watched straight through. The automatic transcripts contain errors, and the quoted lines are short caption excerpts rather than a verified written question set.
+
+I checked the current Canvas module listings and graded assignment, the separate [M13 SEM Notebook](https://canvas.cpp.edu/courses/143274/modules/items/5548821), the Week 13 clarification, and the linked CCIDM workshop page and slide source. Part 2 points to a dataset on Canvas around 19:39. I could not verify a matching accessible dataset, complete exercise script or written solution in the current materials. The workshop repository contains slide files and presentation assets. It does not provide a verified package for the two lecture exercises.
+
+### Official requirement check
+
+| Canvas requirement | Evidence in this report |
+|---|---|
+| Review the Case 31 measurement information | Inventory, provenance, questionnaire and coding checks |
+| Set up and render a Quarto report | Executable QMD and standalone HTML with contents, tables and figures |
+| Import and inspect the data | SPSS metadata, valid levels, missingness, descriptive statistics and figures |
+| Verify Q9 reverse coding | Original-to-reversed map and complete cross-tabulation |
+| Specify and estimate the two-factor CFA | All 12 indicators, model syntax, identification and convergence |
+| Inspect loadings, model fit and factor correlation | Fit and loading tables, uncertainty and local diagnostics |
+| Assess construct reliability and validity | Alpha, CR, AVE, correlation and variance comparisons, and boundary diagnostic |
+| Draw a measurement-model conclusion | Construct-specific interpretation and readiness for structural modeling |
+| Respond to instructor-provided practice questions | Three groups of Case 31 tasks answered. No standalone written set verified. The two oral Realistic Ads exercises have caption excerpts and conceptual answers above. |
+| Provide reproducibility and publication links | Executable analysis, source, standalone report and both Appendix links |
 
 ### Executable analysis script
 

@@ -2233,8 +2233,9 @@ vertical-align: -.125em;
   <li><a href="#appendix-reproducibility-and-publication-links" id="toc-appendix-reproducibility-and-publication-links" class="nav-link" data-scroll-target="#appendix-reproducibility-and-publication-links"><span class="header-section-number">14</span> Appendix: Reproducibility and Publication Links</a>
   <ul class="collapse">
   <li><a href="#lecture-and-source-coverage" id="toc-lecture-and-source-coverage" class="nav-link" data-scroll-target="#lecture-and-source-coverage"><span class="header-section-number">14.1</span> Lecture and source coverage</a></li>
-  <li><a href="#executable-analysis-script" id="toc-executable-analysis-script" class="nav-link" data-scroll-target="#executable-analysis-script"><span class="header-section-number">14.2</span> Executable analysis script</a></li>
-  <li><a href="#import-metadata-and-runtime" id="toc-import-metadata-and-runtime" class="nav-link" data-scroll-target="#import-metadata-and-runtime"><span class="header-section-number">14.3</span> Import metadata and runtime</a></li>
+  <li><a href="#official-requirement-check" id="toc-official-requirement-check" class="nav-link" data-scroll-target="#official-requirement-check"><span class="header-section-number">14.2</span> Official requirement check</a></li>
+  <li><a href="#executable-analysis-script" id="toc-executable-analysis-script" class="nav-link" data-scroll-target="#executable-analysis-script"><span class="header-section-number">14.3</span> Executable analysis script</a></li>
+  <li><a href="#import-metadata-and-runtime" id="toc-import-metadata-and-runtime" class="nav-link" data-scroll-target="#import-metadata-and-runtime"><span class="header-section-number">14.4</span> Import metadata and runtime</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -3656,7 +3657,7 @@ The proportion attributable to &quot;true&quot; scores is its model-based estima
 </div>
 </div>
 <p>The lecture approach uses <code>compRelSEM()</code> with tau-equivalence and observed composite variance for alpha, and defaults for congeneric composite reliability. The raw alpha estimates agree with direct covariance-based alpha on these cases. Alpha assumes conditions such as uncorrelated errors and essentially tau-equivalent items for the usual reliability interpretation. Raw alpha and lecture CR use the items’ score units. Standardized CR uses squared sums of standardized loadings and model residual variances. The two CR definitions therefore weight these mixed-format items differently.</p>
-<p>For standardized CR, the numerator is the squared sum of standardized loadings, and the denominator adds the summed standardized residual variances. Standardized AVE divides summed squared loadings by that sum plus summed residual variance. The denominator equals the number of indicators in this specification. For a score-interpretation sensitivity check, the keyed columns align Q10, Q11 and Q12 so that favorable responses have the higher direction. The CFA inputs remain as specified. Q9r retains its supplied direction. The keyed operational estimates improve but remain far below .70. These numbers do not support constructing a common operational score. Employee alpha and CR are near .85–.86, and standardized AVE exceeds .50. Employee convergence appears substantially better, qualified by the joint model’s global misfit and local residual discrepancies. Operations averages only about 13% explained indicator variance. Low AVE and uneven loadings suggest weak convergence and differing content domains. The package AVE on model-implied raw variances differs slightly because its variance weighting is different from the equally weighted mean of standardized squared loadings demonstrated in class.</p>
+<p>For standardized CR, the numerator is the squared sum of standardized loadings, and the denominator adds the summed standardized residual variances. Standardized AVE divides summed squared loadings by that sum plus summed residual variance. The denominator equals the number of indicators in this specification. For a score-interpretation sensitivity check, the keyed columns align Q10, Q11 and Q12 so that favorable responses have the higher direction. The CFA inputs remain as specified. Reversing a latent factor would change every loading sign on that factor and the sign of its correlation with the other factor. Direction-aligning individual items instead changes the score weights for Q10, Q11 and Q12. Q10 and Q11 have negative loadings in the observed score direction. Q12’s near-zero positive loading is still aligned by its codebook direction, independently of the estimate. Q9r retains its supplied direction. Squaring the loadings makes AVE invariant to item sign changes. The signed sum of loadings means CR can change when the weights of selected items change. The keyed operational estimates improve but remain far below .70. These numbers do not support constructing a common operational score. Employee alpha and CR are near .85–.86, and standardized AVE exceeds .50. Employee convergence appears substantially better, qualified by the joint model’s global misfit and local residual discrepancies. Operations averages only about 13% explained indicator variance. Low AVE and uneven loadings suggest weak convergence and differing content domains. Part 2 demonstrates <code>compRelSEM()</code> for alpha and CR (approximately 3:02–3:08), <code>semTools::AVE()</code> (3:14), and the mean of squared standardized loadings (3:25). The package calculation shown here explicitly sets <code>obs.var = FALSE</code> and uses the model-implied raw-score variances. It weights higher-variance items more heavily than the mean of standardized squared loadings. The two AVE calculations support the same substantive conclusion.</p>
 </section>
 <section id="discriminant-validity" class="level2" data-number="9">
 <h2 data-number="9" class="anchored" data-anchor-id="discriminant-validity"><span class="header-section-number">9</span> Discriminant validity</h2>
@@ -3835,19 +3836,14 @@ Operational_Effectiveness    0.6    1.0</code></pre>
 </tbody>
 </table>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a>unity_comparison</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">Change_in_chisq =</span> <span class="fu">unname</span>(<span class="fu">fitMeasures</span>(fit_unity, <span class="st">&quot;chisq&quot;</span>) <span class="sc">-</span> <span class="fu">fitMeasures</span>(fit, <span class="st">&quot;chisq&quot;</span>)),</span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a>           <span class="at">Change_in_df =</span> <span class="fu">unname</span>(<span class="fu">fitMeasures</span>(fit_unity, <span class="st">&quot;df&quot;</span>) <span class="sc">-</span> <span class="fu">fitMeasures</span>(fit, <span class="st">&quot;df&quot;</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>
-Chi-Squared Difference Test
-
-          Df    AIC    BIC  Chisq Chisq diff   RMSEA Df diff Pr(&gt;Chisq)  
-fit       53 1867.2 1933.8 131.52                                        
-fit_unity 54 1871.8 1935.7 138.07     6.5519 0.22886       1    0.01048 *
----
-Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1</code></pre>
+<pre><code>  Change_in_chisq Change_in_df
+1        6.551931            1</code></pre>
 </div>
 </div>
-<p>As in the lecture, I constrained the correlation to one with both latent variances fixed at one. This uses the same observations and indicators. Its discrepancy increases by about 6.55. The ordinary difference p-value is printed to reproduce the demonstration, but perfect correlation is on the boundary and makes the latent covariance singular, as the eigenvalue check shows. The usual regular chi-square reference is therefore only descriptive here. The constrained fit is a diagnostic of perfect overlap. Separate-factor reliability and validity have no distinct-factor interpretation under that constraint. Neither this comparison nor HTMT repairs the original measurement misfit.</p>
+<p>As in the lecture, I constrained the correlation to one with both latent variances fixed at one. This uses the same observations and indicators. Its discrepancy increases by about 6.55. Perfect correlation lies on the boundary and makes the latent covariance singular, as the eigenvalue check shows. The discrepancy and degrees-of-freedom changes are reported descriptively. I do not use an ordinary chi-square difference p-value for inference. The constrained fit is a diagnostic of perfect overlap. Separate-factor reliability and validity have no distinct-factor interpretation under that constraint. Neither this comparison nor HTMT repairs the original measurement misfit.</p>
 </section>
 <section id="local-diagnostics-and-interpretation" class="level2" data-number="10">
 <h2 data-number="10" class="anchored" data-anchor-id="local-diagnostics-and-interpretation"><span class="header-section-number">10</span> Local diagnostics and interpretation</h2>
@@ -4073,7 +4069,7 @@ Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&
 </section>
 <section id="practice-and-application" class="level2" data-number="11">
 <h2 data-number="11" class="anchored" data-anchor-id="practice-and-application"><span class="header-section-number">11</span> Practice and application</h2>
-<p>The verified Canvas M13 page specifies an exact-text rule for a required question set. Its observable steps are grouped below by task. The Realistic Ads recording also contains demonstrations and exercises for its own project. The inventory distinguishes those from Case 31. The linked pages and the module listing did not expose a separate written M13 question set. Thus zero standalone required questions were verified, and three groups of Canvas M13 tasks were answered.</p>
+<p>The <a href="https://canvas.cpp.edu/courses/143274/modules/items/5573740">M13 instructions</a> ask for instructor-provided practice questions with responses and exact wording when a required set is provided. The <a href="https://canvas.cpp.edu/courses/143274/assignments/1563912">graded M13 record</a> directs students to those instructions. The <a href="https://canvas.cpp.edu/courses/143274/modules/items/5633326">Week 13 clarification</a> says the Case 31 M13 assignment was not covered in class. The two oral prompts below concern the Realistic Ads project. Neither prompt could be verified as a standalone required question for the current Case 31 submission. The three headings below paraphrase the Canvas Case 31 tasks.</p>
 <section id="canvas-m13-applied-tasks" class="level3" data-number="11.1">
 <h3 data-number="11.1" class="anchored" data-anchor-id="canvas-m13-applied-tasks"><span class="header-section-number">11.1</span> Canvas M13 applied tasks</h3>
 </section>
@@ -4091,7 +4087,10 @@ Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&
 </section>
 <section id="realistic-ads-demonstration-exercises" class="level3" data-number="11.5">
 <h3 data-number="11.5" class="anchored" data-anchor-id="realistic-ads-demonstration-exercises"><span class="header-section-number">11.5</span> Realistic Ads demonstration exercises</h3>
-<p>At approximately 2:21–2:23 in Part 2, Dr. Jung asks learners to fit the six civic-consciousness items separately and inspect the specification step by step. At approximately 3:44–3:46, he asks learners to repeat the discriminant validity exercise using the original Model 1-1. These are paraphrased demonstration prompts. Their data and full model syntax were not verified from a downloadable Realistic Ads project archive, so their numerical answers are unavailable. The corresponding methods are applied to Case 31 above: retain the original model, inspect item coherence, and assess empirically distinguishable factors through AVE, correlation and the constrained diagnostic. The Realistic Ads exercises are distinct from the required Case 31 model.</p>
+<p><strong>Civic consciousness, Part 2 at 2:21:34–2:23:06.</strong> Dr. Jung calls the exercise an assignment and says, “you could start with six items and go, step by step” (caption excerpt, 2:22:49–2:22:52). In context, he asks learners to evaluate the six civic-consciousness items in their own measurement model.</p>
+<p><strong>Conceptual answer.</strong> Fit one reflective factor to the six original indicators, using the original coding and sample rules. Set a marker loading or fix the factor variance. Then examine convergence, standardized loadings, residuals and overall fit. Thin arrows suggest weak estimated relationships in the original diagram, so inspect the individual loadings and item content before changing the specification. Compare any revised solution with the six-item baseline while accounting for changes in item coverage. The exact six-variable syntax, input data and a worked six-item solution were not verified.</p>
+<p><strong>Discriminant validity, Part 2 at 3:44:00–3:46:39.</strong> Dr. Jung says, “let’s use this model, 1-1 instead of here 1-2, that’s what we used” (caption excerpt, 3:44:25–3:44:42). He asks learners to repeat the discriminant-validity analysis with the original model and summarize the findings. At the end he says he will write more on the submission side.</p>
+<p><strong>Conceptual answer.</strong> Refit original Model 1-1 on the intended Realistic Ads sample. Compute each construct’s AVE, compare it with squared latent correlations, and examine the confidence bounds of any high correlations. For a suspect pair, retain the original items, data and estimator, identify both factors with unit variances, and constrain their covariance to one. Compare fit and inspect the singular latent covariance under this constraint. The reference distribution requires special care at the boundary. The comparison demonstrated earlier in the recording uses Model 1-2, so its output cannot establish the result for Model 1-1. Complete Model 1-1 syntax, a matching dataset, and a worked Model 1-1 answer were not verified.</p>
 </section>
 </section>
 <section id="conclusion" class="level2" data-number="12">
@@ -4120,10 +4119,68 @@ Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&
 <p>Authorized readers can obtain <code>Case 31 Data_efcu_1.sav</code> from the <a href="https://canvas.cpp.edu/courses/143274/modules/items/5422706">raw file listing</a> and <code>Case 31 Data_efcu_4.sav</code> from the <a href="https://canvas.cpp.edu/courses/143274/files/17028090/preview">cleaned file listing</a>. Place both original files in the local <code>data/</code> directory or set <code>CASE31_DATA_DIR</code>. The project includes the R script and aggregate CSV outputs. Respondent records and course media are excluded.</p>
 <section id="lecture-and-source-coverage" class="level3" data-number="14.1">
 <h3 data-number="14.1" class="anchored" data-anchor-id="lecture-and-source-coverage"><span class="header-section-number">14.1</span> Lecture and source coverage</h3>
-<p>I read the three required Canvas pages, assignment record, Week 13 clarification and Case 31 references. The printed questionnaire was checked against Exhibits 31.1–31.2. The course key treats the R4c/Q10 version as Q10r. The primary CFA follows the M13 specification with raw Q10. The Kaltura transcript cue lists span the start through 1:00:27 and 3:46:39. I searched both and reviewed targeted excerpts on fit, scaling, modification indices, reliability, convergent validity, the AVE/correlation criterion, and the unity comparison. I inspected Part 1 near 53:06 for fit interpretation and Part 2 near 3:03:27 for alpha and 3:44:42 for the closing demonstration. The recordings were not watched continuously. The automated captions contain transcription errors. The associated CCIDM workshop site and its public slide source were also inspected. A separately distributed script for the two assigned Realistic Ads recordings, standalone written exercise sheet, and exact wording for the two oral demonstration exercises were not verified.</p>
+<p>I reviewed the two available Kaltura transcript panels and targeted captioned excerpts. Part 1 exposes 696 parsed cues from 00:03 through 1:00:27, and Part 2 exposes 2,530 from the start through 3:46:39. I searched the available tracks for assignments, materials and method instructions. I inspected Part 1 near 44:32 and 53:06 and Part 2 near 19:39, 2:22:47, 3:03:27, 3:40:24 and 3:44:42. The recordings were not watched straight through. The automatic transcripts contain errors, and the quoted lines are short caption excerpts rather than a verified written question set.</p>
+<p>I checked the current Canvas module listings and graded assignment, the separate <a href="https://canvas.cpp.edu/courses/143274/modules/items/5548821">M13 SEM Notebook</a>, the Week 13 clarification, and the linked CCIDM workshop page and slide source. Part 2 points to a dataset on Canvas around 19:39. I could not verify a matching accessible dataset, complete exercise script or written solution in the current materials. The workshop repository contains slide files and presentation assets. It does not provide a verified package for the two lecture exercises.</p>
 </section>
-<section id="executable-analysis-script" class="level3" data-number="14.2">
-<h3 data-number="14.2" class="anchored" data-anchor-id="executable-analysis-script"><span class="header-section-number">14.2</span> Executable analysis script</h3>
+<section id="official-requirement-check" class="level3" data-number="14.2">
+<h3 data-number="14.2" class="anchored" data-anchor-id="official-requirement-check"><span class="header-section-number">14.2</span> Official requirement check</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Canvas requirement</th>
+<th>Evidence in this report</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Review the Case 31 measurement information</td>
+<td>Inventory, provenance, questionnaire and coding checks</td>
+</tr>
+<tr class="even">
+<td>Set up and render a Quarto report</td>
+<td>Executable QMD and standalone HTML with contents, tables and figures</td>
+</tr>
+<tr class="odd">
+<td>Import and inspect the data</td>
+<td>SPSS metadata, valid levels, missingness, descriptive statistics and figures</td>
+</tr>
+<tr class="even">
+<td>Verify Q9 reverse coding</td>
+<td>Original-to-reversed map and complete cross-tabulation</td>
+</tr>
+<tr class="odd">
+<td>Specify and estimate the two-factor CFA</td>
+<td>All 12 indicators, model syntax, identification and convergence</td>
+</tr>
+<tr class="even">
+<td>Inspect loadings, model fit and factor correlation</td>
+<td>Fit and loading tables, uncertainty and local diagnostics</td>
+</tr>
+<tr class="odd">
+<td>Assess construct reliability and validity</td>
+<td>Alpha, CR, AVE, correlation and variance comparisons, and boundary diagnostic</td>
+</tr>
+<tr class="even">
+<td>Draw a measurement-model conclusion</td>
+<td>Construct-specific interpretation and readiness for structural modeling</td>
+</tr>
+<tr class="odd">
+<td>Respond to instructor-provided practice questions</td>
+<td>Three groups of Case 31 tasks answered. No standalone written set verified. The two oral Realistic Ads exercises have caption excerpts and conceptual answers above.</td>
+</tr>
+<tr class="even">
+<td>Provide reproducibility and publication links</td>
+<td>Executable analysis, source, standalone report and both Appendix links</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="executable-analysis-script" class="level3" data-number="14.3">
+<h3 data-number="14.3" class="anchored" data-anchor-id="executable-analysis-script"><span class="header-section-number">14.3</span> Executable analysis script</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(haven)</span>
 <span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(lavaan)</span>
 <span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(knitr)</span>
@@ -4292,8 +4349,8 @@ Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&
 <span id="cb53-166"><a href="#cb53-166" aria-hidden="true" tabindex="-1"></a>                   <span class="at">htmt2 =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb53-167"><a href="#cb53-167" aria-hidden="true" tabindex="-1"></a>unity_comparison <span class="ot">&lt;-</span> <span class="fu">lavTestLRT</span>(fit, fit_unity)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="import-metadata-and-runtime" class="level3" data-number="14.3">
-<h3 data-number="14.3" class="anchored" data-anchor-id="import-metadata-and-runtime"><span class="header-section-number">14.3</span> Import metadata and runtime</h3>
+<section id="import-metadata-and-runtime" class="level3" data-number="14.4">
+<h3 data-number="14.4" class="anchored" data-anchor-id="import-metadata-and-runtime"><span class="header-section-number">14.4</span> Import metadata and runtime</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(<span class="fu">metadata</span>(raw))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
