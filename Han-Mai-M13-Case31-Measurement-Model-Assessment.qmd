@@ -155,7 +155,7 @@ ggplot(sl, aes(est.std, factor(rhs, levels = rev(items)))) +
 
 ```{r}
 #| label: fig-path
-#| fig-cap: "Original correlated CFA. Arrows show standardized loadings. The curve shows the latent correlation."
+#| fig-cap: "Original correlated CFA. Arrows connect each factor to its indicators. Each item box includes its standardized loading. The curve shows the latent correlation."
 diagram <- transform(loading,
   x = rep(c(1, 3), c(4, 8)),
   end = c(seq(.35, 1.65, length.out = 4), seq(2.25, 3.75, length.out = 8)),
@@ -169,10 +169,8 @@ ggplot(diagram) +
   annotate("text", x = 2, y = 1.14, label = sprintf("r = %.2f", corr$est.std)) +
   geom_segment(aes(x = x, xend = end, y = .91, yend = .09, colour = lhs),
                arrow = grid::arrow(length = grid::unit(1.7, "mm")), linewidth = .42) +
-  geom_label(aes(x = (x + end)/2, y = .5, label = label, colour = lhs),
-             size = 2.6, label.padding = grid::unit(.07, "lines"), linewidth = 0) +
-  geom_label(aes(x = end, y = .01, label = rhs, colour = lhs), size = 2.8,
-             label.padding = grid::unit(.12, "lines")) +
+  geom_label(aes(x = end, y = .01, label = paste(rhs, label, sep = "\n"), colour = lhs),
+             size = 2.8, lineheight = 1.02, label.padding = grid::unit(.25, "lines")) +
   annotate("label", x = c(1, 3), y = 1,
            label = c("Employee Proficiencies", "Operational Effectiveness"),
            size = 3.1, fill = "#F4F8F8") +
@@ -270,7 +268,7 @@ Authorized readers can obtain `Case 31 Data_efcu_1.sav` from the [raw file listi
 
 ### Lecture and source coverage
 
-I read the three required Canvas pages, assignment record, Week 13 clarification and Case 31 references. The printed questionnaire was checked against Exhibits 31.1–31.2. The course key treats the R4c/Q10 version as Q10r. The primary CFA follows the M13 specification with raw Q10. The Kaltura transcript cue lists span the start through 1:00:27 and 3:46:39. I searched both and reviewed targeted excerpts on fit, scaling, modification indices, reliability, convergent validity, the AVE/correlation criterion, and the unity comparison. I checked the Part 2 player near 3:44:42 for the closing demonstration. The recordings were not watched continuously. The automated captions contain transcription errors. The associated CCIDM workshop site and its public slide source were also inspected. A separately distributed script for the two assigned Realistic Ads recordings, standalone written exercise sheet, and exact wording for the two oral demonstration exercises were not verified.
+I read the three required Canvas pages, assignment record, Week 13 clarification and Case 31 references. The printed questionnaire was checked against Exhibits 31.1–31.2. The course key treats the R4c/Q10 version as Q10r. The primary CFA follows the M13 specification with raw Q10. The Kaltura transcript cue lists span the start through 1:00:27 and 3:46:39. I searched both and reviewed targeted excerpts on fit, scaling, modification indices, reliability, convergent validity, the AVE/correlation criterion, and the unity comparison. I inspected Part 1 near 53:06 for fit interpretation and Part 2 near 3:03:27 for alpha and 3:44:42 for the closing demonstration. The recordings were not watched continuously. The automated captions contain transcription errors. The associated CCIDM workshop site and its public slide source were also inspected. A separately distributed script for the two assigned Realistic Ads recordings, standalone written exercise sheet, and exact wording for the two oral demonstration exercises were not verified.
 
 ### Executable analysis script
 
