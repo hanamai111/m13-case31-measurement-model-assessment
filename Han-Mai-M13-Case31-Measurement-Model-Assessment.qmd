@@ -117,10 +117,10 @@ The 12-item covariance matrix supplies 78 moments. Twelve loadings, 12 residual 
 
 ```{r}
 kable(admissibility, digits = 4)
-guidelines <- c("Exact-fit test", "Model restrictions", "Exact-fit p-value",
-                "≥ .90, stronger ≥ .95", "≥ .90, stronger ≥ .95",
-                "≤ .08, stronger ≤ .06", "90% interval lower limit",
-                "90% interval upper limit", "≤ .08")
+guidelines <- c("Exact-fit test", "Model restrictions", "Course: > .05",
+                "Course table: > .90", "Part 1 regards ≈ .95 as favorable",
+                "Course table: < .08 good, > .10 poor", "90% interval lower limit",
+                "90% interval upper limit", "Course table: < .09")
 outcomes <- c("Large discrepancy", "Overidentified", "Reject exact fit",
               "Low", "Low", "Elevated", "Above .08", "High", "Elevated")
 kable(data.frame(Index = fit_keys[-1],
@@ -129,7 +129,7 @@ kable(data.frame(Index = fit_keys[-1],
 kable(data.frame(Index = names(robust_fit), Value = unname(robust_fit)), digits = 4)
 ```
 
-All four approximate indices indicate misfit, and the RMSEA interval places even its lower limit above .08. The chi-square test is sensitive to sample size and its reference distribution assumes suitable data and model conditions. At 53 degrees of freedom, the RMSEA concern here is not analogous to the one-degree-of-freedom example in the earlier SEM note. Robust ML on the same cases preserves the numerical-score specification and leads to the same judgment using a scaled chi-square and robust CFI, TLI and RMSEA. It does not turn binary responses into continuous measurements. Sparse or empty categories make a full polychoric approach unstable. Numeric ML is useful for matching the demonstration and assessing the specified structure, with that limitation.
+All four approximate indices indicate misfit, and the RMSEA interval places even its lower limit above .08. The chi-square test is sensitive to sample size and its reference distribution assumes suitable data and model conditions. In Part 1 around 53:06–53:47, Dr. Jung considered CFI above .95, TLI near .95, and RMSEA and SRMR near or below .05 favorable in the demonstration. The course fit table provides the broader guidelines above. At 53 degrees of freedom, the RMSEA concern here is not analogous to the one-degree-of-freedom example in the earlier SEM note. Robust ML on the same cases preserves the numerical-score specification and leads to the same judgment using a scaled chi-square and robust CFI, TLI and RMSEA. It does not turn binary responses into continuous measurements. Sparse or empty categories make a full polychoric approach unstable. Numeric ML is useful for matching the demonstration and assessing the specified structure, with that limitation.
 
 ## Loadings and indicator reliability
 
@@ -192,7 +192,7 @@ ave_package
 
 The lecture approach uses `compRelSEM()` with tau-equivalence and observed composite variance for alpha, and defaults for congeneric composite reliability. The raw alpha estimates agree with direct covariance-based alpha on these cases. Alpha assumes conditions such as uncorrelated errors and essentially tau-equivalent items for the usual reliability interpretation. Raw alpha and lecture CR use the items' score units. Standardized CR uses squared sums of standardized loadings and model residual variances. The two CR definitions therefore weight these mixed-format items differently.
 
-For a score-interpretation sensitivity check, the keyed columns align Q10, Q11 and Q12 so that favorable responses have the higher direction. The CFA inputs remain as specified. Q9r retains its supplied direction. The keyed operational estimates improve but remain far below .70. These numbers do not support constructing a common operational score. Employee alpha and CR are near .85–.86, and standardized AVE exceeds .50. Employee convergence appears substantially better, qualified by the joint model's global misfit and local residual discrepancies. Operations averages only about 13% explained indicator variance. Low AVE and uneven loadings suggest weak convergence and differing content domains. The package AVE on model-implied raw variances differs slightly because its variance weighting is different from the equally weighted mean of standardized squared loadings demonstrated in class.
+For standardized CR, the numerator is the squared sum of standardized loadings, and the denominator adds the summed standardized residual variances. Standardized AVE divides summed squared loadings by that sum plus summed residual variance. The denominator equals the number of indicators in this specification. For a score-interpretation sensitivity check, the keyed columns align Q10, Q11 and Q12 so that favorable responses have the higher direction. The CFA inputs remain as specified. Q9r retains its supplied direction. The keyed operational estimates improve but remain far below .70. These numbers do not support constructing a common operational score. Employee alpha and CR are near .85–.86, and standardized AVE exceeds .50. Employee convergence appears substantially better, qualified by the joint model's global misfit and local residual discrepancies. Operations averages only about 13% explained indicator variance. Low AVE and uneven loadings suggest weak convergence and differing content domains. The package AVE on model-implied raw variances differs slightly because its variance weighting is different from the equally weighted mean of standardized squared loadings demonstrated in class.
 
 ## Discriminant validity
 
@@ -203,7 +203,7 @@ corr$est.std^2
 htmt_matrix
 ```
 
-The moderate-to-high positive correlation has a 95% interval that excludes zero and lies below unity under the fitted model's Wald approximation. Its square is about .460. The employee square root of AVE exceeds the correlation, but operations does not pass that comparison. The theoretical constructs are distinguishable in content. This sample gives mixed empirical separation evidence because the operations factor explains relatively little of its own indicators.
+The moderate-to-high positive correlation has a 95% interval that excludes zero and lies below unity under the fitted model's Wald approximation. Its square is about .460. The Canvas discriminant-validity reference uses the upper confidence bound to distinguish .80, .90 and 1.00 decision bands. The observed upper bound of .878 falls in the course’s marginal-problem band (below .90 but above .80), conditional on the primary model and its Wald interval. The employee square root of AVE exceeds the correlation, but operations does not pass that comparison. The theoretical constructs are distinguishable in content. This sample gives mixed empirical separation evidence because the operations factor explains relatively little of its own indicators.
 
 Supplementary traditional HTMT uses absolute Pearson correlations and the same listwise cases. Its roughly .60 result is below common .85–.90 reference values. Sparse binary categories and heterogeneous within-factor correlations limit the interpretation, especially given weak convergence. HTMT supports separation under this calculation while the AVE comparison specifically flags the weak operational construct.
 
@@ -226,19 +226,19 @@ The largest operational residual correlations include loan-processing speed with
 
 ## Practice and application
 
-The verified Canvas M13 page specifies an exact-text rule for a required question set. Its observable steps are grouped below by task. The Realistic Ads recording also contains demonstrations and exercises for its own project. The inventory distinguishes those from Case 31. The linked pages and the module listing did not expose a separate written M13 question set.
+The verified Canvas M13 page specifies an exact-text rule for a required question set. Its observable steps are grouped below by task. The Realistic Ads recording also contains demonstrations and exercises for its own project. The inventory distinguishes those from Case 31. The linked pages and the module listing did not expose a separate written M13 question set. Thus zero standalone required questions were verified, and three groups of Canvas M13 tasks were answered.
 
 ### Canvas M13 applied tasks
 
-**Verify the coding and direction of Q9r.**
+### Verify the coding and direction of Q9r
 
 The reverse-coding code and cross-tabulation above show that all 128 supplied scores match the documented 1–5 reversal. Q9r was retained as `q9_r`. The midscale frequency optimum limits interpretation as a linear satisfaction score.
 
-**Estimate and assess the hypothesized measurement model.**
+### Estimate and assess the hypothesized measurement model
 
 The executable R analysis above estimates the original 12-indicator model, checks scaling and admissibility, and reports global fit, loadings and local discrepancies. Convergence establishes that estimation finished. The poor fit and weak operations loadings materially limit the proposed structure.
 
-**Assess construct reliability, validity and readiness.**
+### Assess construct reliability, validity and readiness
 
 The alpha, CR, AVE, factor-correlation and diagnostic comparisons above collectively support employee proficiency more strongly than operational effectiveness. The joint measurement model requires further refinement before structural testing.
 
@@ -255,6 +255,8 @@ At approximately 2:21–2:23 in Part 2, Dr. Jung asks learners to fit the six ci
 - Jung, J. M. IBM 6500. [M13 assignment record](https://canvas.cpp.edu/courses/143274/assignments/1563912), [measurement assessment instructions](https://canvas.cpp.edu/courses/143274/modules/items/5573740), and [Week 13 clarification](https://canvas.cpp.edu/courses/143274/modules/items/5633326).
 - Jung, J. M. Realistic Ads CFA demonstrations. [Part 1](https://canvas.cpp.edu/courses/143274/modules/items/5573752) and [Part 2](https://canvas.cpp.edu/courses/143274/modules/items/5573739).
 - IBM 6500. Employees Federal Credit Union questionnaire and codebook, data-analysis tables and cleaned SPSS data. [Case 31 files](https://canvas.cpp.edu/courses/143274/modules/items/5422955).
+- Jung, J. M. Supplemental Canvas [fit-index reference](https://canvas.cpp.edu/courses/143274/modules/items/5548808) and [discriminant-validity guidance](https://canvas.cpp.edu/courses/143274/modules/items/5548811). The latter cites Fornell and Larcker (1981) and Rönkkö and Cho (2022).
+- Center for Customer Insights and Digital Marketing. [Structural Equation Modeling in R with lavaan workshop](https://www.cpp.edu/cba/customer-insights-lab/resources/virtual-workshops/sem-lavaan-r.shtml) and [slide source](https://github.com/CCIDM/sem-lavaan-r).
 - Rosseel, Y. [lavaan CFA tutorial](https://lavaan.ugent.be/tutorial/cfa.html).
 - semTools contributors. [Package reference](https://cran.r-project.org/package=semTools).
 - Mai, H. [M13 SEM Study Note](https://hanamai111.github.io/m13-sem-study-note/). The Canvas M13 instructions supply the loading-magnitude guidelines used here.
@@ -268,7 +270,7 @@ Authorized readers can obtain `Case 31 Data_efcu_1.sav` from the [raw file listi
 
 ### Lecture and source coverage
 
-I read the three required Canvas pages, assignment record, Week 13 clarification and Case 31 references. The printed questionnaire was checked against Exhibits 31.1–31.2. The course key treats the R4c/Q10 version as Q10r. The primary CFA follows the M13 specification with raw Q10. The Kaltura transcript cue lists span the start through 1:00:27 and 3:46:39. I searched both and reviewed targeted excerpts on fit, scaling, modification indices, reliability, convergent validity, the AVE/correlation criterion, and the unity comparison. I checked the Part 2 player near 3:44:42 for the closing demonstration. The recordings were not watched continuously. The automated captions contain transcription errors. A separately distributed Realistic Ads project script, standalone written exercise sheet, and exact wording for the two oral demonstration exercises were not verified.
+I read the three required Canvas pages, assignment record, Week 13 clarification and Case 31 references. The printed questionnaire was checked against Exhibits 31.1–31.2. The course key treats the R4c/Q10 version as Q10r. The primary CFA follows the M13 specification with raw Q10. The Kaltura transcript cue lists span the start through 1:00:27 and 3:46:39. I searched both and reviewed targeted excerpts on fit, scaling, modification indices, reliability, convergent validity, the AVE/correlation criterion, and the unity comparison. I checked the Part 2 player near 3:44:42 for the closing demonstration. The recordings were not watched continuously. The automated captions contain transcription errors. The associated CCIDM workshop site and its public slide source were also inspected. A separately distributed script for the two assigned Realistic Ads recordings, standalone written exercise sheet, and exact wording for the two oral demonstration exercises were not verified.
 
 ### Executable analysis script
 

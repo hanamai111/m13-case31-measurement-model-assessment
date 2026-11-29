@@ -104,7 +104,6 @@ corr <- subset(st, op == "~~" & lhs == "Employee_Proficiencies" &
 checks <- function(object) {
   mat <- lavInspect(object, "cov.lv")
   est <- lavInspect(object, "est")
-  p <- parameterEstimates(object)
   c(Converged = lavInspect(object, "converged"),
     Free_SE_available = all(is.finite(sqrt(diag(vcov(object))))),
     Min_residual_variance = min(diag(est$theta)),
@@ -151,14 +150,13 @@ item_dictionary <- item_dictionary[match(items, item_dictionary$Variable), ]
 item_dictionary$Values[item_dictionary$Variable == "q9_r"] <-
   paste(q9_map$Reverse, q9_map$Category, collapse = "; ")
 item_dictionary$Missing_codes[item_dictionary$Variable == "q12"] <- "3 = No answer (codebook)"
-if (dir.exists("results")) {
-  outputs <- list("measurement-item-dictionary" = item_dictionary,
-                  "reverse-coding-audit" = q9_map, "cfa-fit-summary" = comparison,
-                  "standardized-loadings" = loading, "reliability-validity-summary" = reliability,
-                  "indicator-descriptives" = desc, "residual-correlations" = residuals)
-  for (name in names(outputs)) {
-    write.csv(outputs[[name]], file.path("results", paste0(name, ".csv")))
-  }
+dir.create("results", showWarnings = FALSE)
+outputs <- list("measurement-item-dictionary" = item_dictionary,
+                "reverse-coding-audit" = q9_map, "cfa-fit-summary" = comparison,
+                "standardized-loadings" = loading, "reliability-validity-summary" = reliability,
+                "indicator-descriptives" = desc, "residual-correlations" = residuals)
+for (name in names(outputs)) {
+  write.csv(outputs[[name]], file.path("results", paste0(name, ".csv")))
 }
 
 lecture_alpha <- compRelSEM(fit, tau.eq = TRUE, obs.var = TRUE)

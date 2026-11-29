@@ -2223,7 +2223,10 @@ vertical-align: -.125em;
   <li><a href="#practice-and-application" id="toc-practice-and-application" class="nav-link" data-scroll-target="#practice-and-application"><span class="header-section-number">11</span> Practice and application</a>
   <ul class="collapse">
   <li><a href="#canvas-m13-applied-tasks" id="toc-canvas-m13-applied-tasks" class="nav-link" data-scroll-target="#canvas-m13-applied-tasks"><span class="header-section-number">11.1</span> Canvas M13 applied tasks</a></li>
-  <li><a href="#realistic-ads-demonstration-exercises" id="toc-realistic-ads-demonstration-exercises" class="nav-link" data-scroll-target="#realistic-ads-demonstration-exercises"><span class="header-section-number">11.2</span> Realistic Ads demonstration exercises</a></li>
+  <li><a href="#verify-the-coding-and-direction-of-q9r" id="toc-verify-the-coding-and-direction-of-q9r" class="nav-link" data-scroll-target="#verify-the-coding-and-direction-of-q9r"><span class="header-section-number">11.2</span> Verify the coding and direction of Q9r</a></li>
+  <li><a href="#estimate-and-assess-the-hypothesized-measurement-model" id="toc-estimate-and-assess-the-hypothesized-measurement-model" class="nav-link" data-scroll-target="#estimate-and-assess-the-hypothesized-measurement-model"><span class="header-section-number">11.3</span> Estimate and assess the hypothesized measurement model</a></li>
+  <li><a href="#assess-construct-reliability-validity-and-readiness" id="toc-assess-construct-reliability-validity-and-readiness" class="nav-link" data-scroll-target="#assess-construct-reliability-validity-and-readiness"><span class="header-section-number">11.4</span> Assess construct reliability, validity and readiness</a></li>
+  <li><a href="#realistic-ads-demonstration-exercises" id="toc-realistic-ads-demonstration-exercises" class="nav-link" data-scroll-target="#realistic-ads-demonstration-exercises"><span class="header-section-number">11.5</span> Realistic Ads demonstration exercises</a></li>
   </ul></li>
   <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion"><span class="header-section-number">12</span> Conclusion</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">13</span> References</a></li>
@@ -3144,10 +3147,10 @@ R-Square:
 </tbody>
 </table>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>guidelines <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;Exact-fit test&quot;</span>, <span class="st">&quot;Model restrictions&quot;</span>, <span class="st">&quot;Exact-fit p-value&quot;</span>,</span>
-<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>                <span class="st">&quot;≥ .90, stronger ≥ .95&quot;</span>, <span class="st">&quot;≥ .90, stronger ≥ .95&quot;</span>,</span>
-<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>                <span class="st">&quot;≤ .08, stronger ≤ .06&quot;</span>, <span class="st">&quot;90% interval lower limit&quot;</span>,</span>
-<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>                <span class="st">&quot;90% interval upper limit&quot;</span>, <span class="st">&quot;≤ .08&quot;</span>)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>guidelines <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;Exact-fit test&quot;</span>, <span class="st">&quot;Model restrictions&quot;</span>, <span class="st">&quot;Course: &gt; .05&quot;</span>,</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>                <span class="st">&quot;Course table: &gt; .90&quot;</span>, <span class="st">&quot;Part 1 regards ≈ .95 as favorable&quot;</span>,</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>                <span class="st">&quot;Course table: &lt; .08 good, &gt; .10 poor&quot;</span>, <span class="st">&quot;90% interval lower limit&quot;</span>,</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>                <span class="st">&quot;90% interval upper limit&quot;</span>, <span class="st">&quot;Course table: &lt; .09&quot;</span>)</span>
 <span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>outcomes <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;Large discrepancy&quot;</span>, <span class="st">&quot;Overidentified&quot;</span>, <span class="st">&quot;Reject exact fit&quot;</span>,</span>
 <span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>              <span class="st">&quot;Low&quot;</span>, <span class="st">&quot;Low&quot;</span>, <span class="st">&quot;Elevated&quot;</span>, <span class="st">&quot;Above .08&quot;</span>, <span class="st">&quot;High&quot;</span>, <span class="st">&quot;Elevated&quot;</span>)</span>
 <span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(<span class="fu">data.frame</span>(<span class="at">Index =</span> fit_keys[<span class="sc">-</span><span class="dv">1</span>],</span>
@@ -3156,10 +3159,10 @@ R-Square:
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <colgroup>
-<col style="width: 21%">
 <col style="width: 18%">
-<col style="width: 35%">
-<col style="width: 25%">
+<col style="width: 15%">
+<col style="width: 44%">
+<col style="width: 21%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -3185,25 +3188,25 @@ R-Square:
 <tr class="odd">
 <td style="text-align: left;">pvalue</td>
 <td style="text-align: right;">1.287052e-08</td>
-<td style="text-align: left;">Exact-fit p-value</td>
+<td style="text-align: left;">Course: &gt; .05</td>
 <td style="text-align: left;">Reject exact fit</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">cfi</td>
 <td style="text-align: right;">7.538637e-01</td>
-<td style="text-align: left;">≥ .90, stronger ≥ .95</td>
+<td style="text-align: left;">Course table: &gt; .90</td>
 <td style="text-align: left;">Low</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">tli</td>
 <td style="text-align: right;">6.934907e-01</td>
-<td style="text-align: left;">≥ .90, stronger ≥ .95</td>
+<td style="text-align: left;">Part 1 regards ≈ .95 as favorable</td>
 <td style="text-align: left;">Low</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">rmsea</td>
 <td style="text-align: right;">1.182221e-01</td>
-<td style="text-align: left;">≤ .08, stronger ≤ .06</td>
+<td style="text-align: left;">Course table: &lt; .08 good, &gt; .10 poor</td>
 <td style="text-align: left;">Elevated</td>
 </tr>
 <tr class="odd">
@@ -3221,7 +3224,7 @@ R-Square:
 <tr class="odd">
 <td style="text-align: left;">srmr</td>
 <td style="text-align: right;">1.003562e-01</td>
-<td style="text-align: left;">≤ .08</td>
+<td style="text-align: left;">Course table: &lt; .09</td>
 <td style="text-align: left;">Elevated</td>
 </tr>
 </tbody>
@@ -3277,7 +3280,7 @@ R-Square:
 </table>
 </div>
 </div>
-<p>All four approximate indices indicate misfit, and the RMSEA interval places even its lower limit above .08. The chi-square test is sensitive to sample size and its reference distribution assumes suitable data and model conditions. At 53 degrees of freedom, the RMSEA concern here is not analogous to the one-degree-of-freedom example in the earlier SEM note. Robust ML on the same cases preserves the numerical-score specification and leads to the same judgment using a scaled chi-square and robust CFI, TLI and RMSEA. It does not turn binary responses into continuous measurements. Sparse or empty categories make a full polychoric approach unstable. Numeric ML is useful for matching the demonstration and assessing the specified structure, with that limitation.</p>
+<p>All four approximate indices indicate misfit, and the RMSEA interval places even its lower limit above .08. The chi-square test is sensitive to sample size and its reference distribution assumes suitable data and model conditions. In Part 1 around 53:06–53:47, Dr. Jung considered CFI above .95, TLI near .95, and RMSEA and SRMR near or below .05 favorable in the demonstration. The course fit table provides the broader guidelines above. At 53 degrees of freedom, the RMSEA concern here is not analogous to the one-degree-of-freedom example in the earlier SEM note. Robust ML on the same cases preserves the numerical-score specification and leads to the same judgment using a scaled chi-square and robust CFI, TLI and RMSEA. It does not turn binary responses into continuous measurements. Sparse or empty categories make a full polychoric approach unstable. Numeric ML is useful for matching the demonstration and assessing the specified structure, with that limitation.</p>
 </section>
 <section id="loadings-and-indicator-reliability" class="level2" data-number="7">
 <h2 data-number="7" class="anchored" data-anchor-id="loadings-and-indicator-reliability"><span class="header-section-number">7</span> Loadings and indicator reliability</h2>
@@ -3655,7 +3658,7 @@ The proportion attributable to &quot;true&quot; scores is its model-based estima
 </div>
 </div>
 <p>The lecture approach uses <code>compRelSEM()</code> with tau-equivalence and observed composite variance for alpha, and defaults for congeneric composite reliability. The raw alpha estimates agree with direct covariance-based alpha on these cases. Alpha assumes conditions such as uncorrelated errors and essentially tau-equivalent items for the usual reliability interpretation. Raw alpha and lecture CR use the items’ score units. Standardized CR uses squared sums of standardized loadings and model residual variances. The two CR definitions therefore weight these mixed-format items differently.</p>
-<p>For a score-interpretation sensitivity check, the keyed columns align Q10, Q11 and Q12 so that favorable responses have the higher direction. The CFA inputs remain as specified. Q9r retains its supplied direction. The keyed operational estimates improve but remain far below .70. These numbers do not support constructing a common operational score. Employee alpha and CR are near .85–.86, and standardized AVE exceeds .50. Employee convergence appears substantially better, qualified by the joint model’s global misfit and local residual discrepancies. Operations averages only about 13% explained indicator variance. Low AVE and uneven loadings suggest weak convergence and differing content domains. The package AVE on model-implied raw variances differs slightly because its variance weighting is different from the equally weighted mean of standardized squared loadings demonstrated in class.</p>
+<p>For standardized CR, the numerator is the squared sum of standardized loadings, and the denominator adds the summed standardized residual variances. Standardized AVE divides summed squared loadings by that sum plus summed residual variance. The denominator equals the number of indicators in this specification. For a score-interpretation sensitivity check, the keyed columns align Q10, Q11 and Q12 so that favorable responses have the higher direction. The CFA inputs remain as specified. Q9r retains its supplied direction. The keyed operational estimates improve but remain far below .70. These numbers do not support constructing a common operational score. Employee alpha and CR are near .85–.86, and standardized AVE exceeds .50. Employee convergence appears substantially better, qualified by the joint model’s global misfit and local residual discrepancies. Operations averages only about 13% explained indicator variance. Low AVE and uneven loadings suggest weak convergence and differing content domains. The package AVE on model-implied raw variances differs slightly because its variance weighting is different from the equally weighted mean of standardized squared loadings demonstrated in class.</p>
 </section>
 <section id="discriminant-validity" class="level2" data-number="9">
 <h2 data-number="9" class="anchored" data-anchor-id="discriminant-validity"><span class="header-section-number">9</span> Discriminant validity</h2>
@@ -3740,7 +3743,7 @@ Employee_Proficiencies       1.0
 Operational_Effectiveness    0.6    1.0</code></pre>
 </div>
 </div>
-<p>The moderate-to-high positive correlation has a 95% interval that excludes zero and lies below unity under the fitted model’s Wald approximation. Its square is about .460. The employee square root of AVE exceeds the correlation, but operations does not pass that comparison. The theoretical constructs are distinguishable in content. This sample gives mixed empirical separation evidence because the operations factor explains relatively little of its own indicators.</p>
+<p>The moderate-to-high positive correlation has a 95% interval that excludes zero and lies below unity under the fitted model’s Wald approximation. Its square is about .460. The Canvas discriminant-validity reference uses the upper confidence bound to distinguish .80, .90 and 1.00 decision bands. The observed upper bound of .878 falls in the course’s marginal-problem band (below .90 but above .80), conditional on the primary model and its Wald interval. The employee square root of AVE exceeds the correlation, but operations does not pass that comparison. The theoretical constructs are distinguishable in content. This sample gives mixed empirical separation evidence because the operations factor explains relatively little of its own indicators.</p>
 <p>Supplementary traditional HTMT uses absolute Pearson correlations and the same listwise cases. Its roughly .60 result is below common .85–.90 reference values. Sparse binary categories and heterogeneous within-factor correlations limit the interpretation, especially given weak convergence. HTMT supports separation under this calculation while the AVE comparison specifically flags the weak operational construct.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(constrained_model)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -4072,18 +4075,24 @@ Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&
 </section>
 <section id="practice-and-application" class="level2" data-number="11">
 <h2 data-number="11" class="anchored" data-anchor-id="practice-and-application"><span class="header-section-number">11</span> Practice and application</h2>
-<p>The verified Canvas M13 page specifies an exact-text rule for a required question set. Its observable steps are grouped below by task. The Realistic Ads recording also contains demonstrations and exercises for its own project. The inventory distinguishes those from Case 31. The linked pages and the module listing did not expose a separate written M13 question set.</p>
+<p>The verified Canvas M13 page specifies an exact-text rule for a required question set. Its observable steps are grouped below by task. The Realistic Ads recording also contains demonstrations and exercises for its own project. The inventory distinguishes those from Case 31. The linked pages and the module listing did not expose a separate written M13 question set. Thus zero standalone required questions were verified, and three groups of Canvas M13 tasks were answered.</p>
 <section id="canvas-m13-applied-tasks" class="level3" data-number="11.1">
 <h3 data-number="11.1" class="anchored" data-anchor-id="canvas-m13-applied-tasks"><span class="header-section-number">11.1</span> Canvas M13 applied tasks</h3>
-<p><strong>Verify the coding and direction of Q9r.</strong></p>
+</section>
+<section id="verify-the-coding-and-direction-of-q9r" class="level3" data-number="11.2">
+<h3 data-number="11.2" class="anchored" data-anchor-id="verify-the-coding-and-direction-of-q9r"><span class="header-section-number">11.2</span> Verify the coding and direction of Q9r</h3>
 <p>The reverse-coding code and cross-tabulation above show that all 128 supplied scores match the documented 1–5 reversal. Q9r was retained as <code>q9_r</code>. The midscale frequency optimum limits interpretation as a linear satisfaction score.</p>
-<p><strong>Estimate and assess the hypothesized measurement model.</strong></p>
+</section>
+<section id="estimate-and-assess-the-hypothesized-measurement-model" class="level3" data-number="11.3">
+<h3 data-number="11.3" class="anchored" data-anchor-id="estimate-and-assess-the-hypothesized-measurement-model"><span class="header-section-number">11.3</span> Estimate and assess the hypothesized measurement model</h3>
 <p>The executable R analysis above estimates the original 12-indicator model, checks scaling and admissibility, and reports global fit, loadings and local discrepancies. Convergence establishes that estimation finished. The poor fit and weak operations loadings materially limit the proposed structure.</p>
-<p><strong>Assess construct reliability, validity and readiness.</strong></p>
+</section>
+<section id="assess-construct-reliability-validity-and-readiness" class="level3" data-number="11.4">
+<h3 data-number="11.4" class="anchored" data-anchor-id="assess-construct-reliability-validity-and-readiness"><span class="header-section-number">11.4</span> Assess construct reliability, validity and readiness</h3>
 <p>The alpha, CR, AVE, factor-correlation and diagnostic comparisons above collectively support employee proficiency more strongly than operational effectiveness. The joint measurement model requires further refinement before structural testing.</p>
 </section>
-<section id="realistic-ads-demonstration-exercises" class="level3" data-number="11.2">
-<h3 data-number="11.2" class="anchored" data-anchor-id="realistic-ads-demonstration-exercises"><span class="header-section-number">11.2</span> Realistic Ads demonstration exercises</h3>
+<section id="realistic-ads-demonstration-exercises" class="level3" data-number="11.5">
+<h3 data-number="11.5" class="anchored" data-anchor-id="realistic-ads-demonstration-exercises"><span class="header-section-number">11.5</span> Realistic Ads demonstration exercises</h3>
 <p>At approximately 2:21–2:23 in Part 2, Dr. Jung asks learners to fit the six civic-consciousness items separately and inspect the specification step by step. At approximately 3:44–3:46, he asks learners to repeat the discriminant validity exercise using the original Model 1-1. These are paraphrased demonstration prompts. Their data and full model syntax were not verified from a downloadable Realistic Ads project archive, so their numerical answers are unavailable. The corresponding methods are applied to Case 31 above: retain the original model, inspect item coherence, and assess empirically distinguishable factors through AVE, correlation and the constrained diagnostic. The Realistic Ads exercises are distinct from the required Case 31 model.</p>
 </section>
 </section>
@@ -4097,6 +4106,8 @@ Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&
 <li>Jung, J. M. IBM 6500. <a href="https://canvas.cpp.edu/courses/143274/assignments/1563912">M13 assignment record</a>, <a href="https://canvas.cpp.edu/courses/143274/modules/items/5573740">measurement assessment instructions</a>, and <a href="https://canvas.cpp.edu/courses/143274/modules/items/5633326">Week 13 clarification</a>.</li>
 <li>Jung, J. M. Realistic Ads CFA demonstrations. <a href="https://canvas.cpp.edu/courses/143274/modules/items/5573752">Part 1</a> and <a href="https://canvas.cpp.edu/courses/143274/modules/items/5573739">Part 2</a>.</li>
 <li>IBM 6500. Employees Federal Credit Union questionnaire and codebook, data-analysis tables and cleaned SPSS data. <a href="https://canvas.cpp.edu/courses/143274/modules/items/5422955">Case 31 files</a>.</li>
+<li>Jung, J. M. Supplemental Canvas <a href="https://canvas.cpp.edu/courses/143274/modules/items/5548808">fit-index reference</a> and <a href="https://canvas.cpp.edu/courses/143274/modules/items/5548811">discriminant-validity guidance</a>. The latter cites Fornell and Larcker (1981) and Rönkkö and Cho (2022).</li>
+<li>Center for Customer Insights and Digital Marketing. <a href="https://www.cpp.edu/cba/customer-insights-lab/resources/virtual-workshops/sem-lavaan-r.shtml">Structural Equation Modeling in R with lavaan workshop</a> and <a href="https://github.com/CCIDM/sem-lavaan-r">slide source</a>.</li>
 <li>Rosseel, Y. <a href="https://lavaan.ugent.be/tutorial/cfa.html">lavaan CFA tutorial</a>.</li>
 <li>semTools contributors. <a href="https://cran.r-project.org/package=semTools">Package reference</a>.</li>
 <li>Mai, H. <a href="https://hanamai111.github.io/m13-sem-study-note/">M13 SEM Study Note</a>. The Canvas M13 instructions supply the loading-magnitude guidelines used here.</li>
@@ -4111,7 +4122,7 @@ Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&
 <p>Authorized readers can obtain <code>Case 31 Data_efcu_1.sav</code> from the <a href="https://canvas.cpp.edu/courses/143274/modules/items/5422706">raw file listing</a> and <code>Case 31 Data_efcu_4.sav</code> from the <a href="https://canvas.cpp.edu/courses/143274/files/17028090/preview">cleaned file listing</a>. Place both original files in the local <code>data/</code> directory or set <code>CASE31_DATA_DIR</code>. The project includes the R script and aggregate CSV outputs. Respondent records and course media are excluded.</p>
 <section id="lecture-and-source-coverage" class="level3" data-number="14.1">
 <h3 data-number="14.1" class="anchored" data-anchor-id="lecture-and-source-coverage"><span class="header-section-number">14.1</span> Lecture and source coverage</h3>
-<p>I read the three required Canvas pages, assignment record, Week 13 clarification and Case 31 references. The printed questionnaire was checked against Exhibits 31.1–31.2. The course key treats the R4c/Q10 version as Q10r. The primary CFA follows the M13 specification with raw Q10. The Kaltura transcript cue lists span the start through 1:00:27 and 3:46:39. I searched both and reviewed targeted excerpts on fit, scaling, modification indices, reliability, convergent validity, the AVE/correlation criterion, and the unity comparison. I checked the Part 2 player near 3:44:42 for the closing demonstration. The recordings were not watched continuously. The automated captions contain transcription errors. A separately distributed Realistic Ads project script, standalone written exercise sheet, and exact wording for the two oral demonstration exercises were not verified.</p>
+<p>I read the three required Canvas pages, assignment record, Week 13 clarification and Case 31 references. The printed questionnaire was checked against Exhibits 31.1–31.2. The course key treats the R4c/Q10 version as Q10r. The primary CFA follows the M13 specification with raw Q10. The Kaltura transcript cue lists span the start through 1:00:27 and 3:46:39. I searched both and reviewed targeted excerpts on fit, scaling, modification indices, reliability, convergent validity, the AVE/correlation criterion, and the unity comparison. I checked the Part 2 player near 3:44:42 for the closing demonstration. The recordings were not watched continuously. The automated captions contain transcription errors. The associated CCIDM workshop site and its public slide source were also inspected. A separately distributed script for the two assigned Realistic Ads recordings, standalone written exercise sheet, and exact wording for the two oral demonstration exercises were not verified.</p>
 </section>
 <section id="executable-analysis-script" class="level3" data-number="14.2">
 <h3 data-number="14.2" class="anchored" data-anchor-id="executable-analysis-script"><span class="header-section-number">14.2</span> Executable analysis script</h3>
@@ -4221,69 +4232,67 @@ Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&
 <span id="cb53-104"><a href="#cb53-104" aria-hidden="true" tabindex="-1"></a>checks <span class="ot">&lt;-</span> <span class="cf">function</span>(object) {</span>
 <span id="cb53-105"><a href="#cb53-105" aria-hidden="true" tabindex="-1"></a>  mat <span class="ot">&lt;-</span> <span class="fu">lavInspect</span>(object, <span class="st">&quot;cov.lv&quot;</span>)</span>
 <span id="cb53-106"><a href="#cb53-106" aria-hidden="true" tabindex="-1"></a>  est <span class="ot">&lt;-</span> <span class="fu">lavInspect</span>(object, <span class="st">&quot;est&quot;</span>)</span>
-<span id="cb53-107"><a href="#cb53-107" aria-hidden="true" tabindex="-1"></a>  p <span class="ot">&lt;-</span> <span class="fu">parameterEstimates</span>(object)</span>
-<span id="cb53-108"><a href="#cb53-108" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">Converged =</span> <span class="fu">lavInspect</span>(object, <span class="st">&quot;converged&quot;</span>),</span>
-<span id="cb53-109"><a href="#cb53-109" aria-hidden="true" tabindex="-1"></a>    <span class="at">Free_SE_available =</span> <span class="fu">all</span>(<span class="fu">is.finite</span>(<span class="fu">sqrt</span>(<span class="fu">diag</span>(<span class="fu">vcov</span>(object))))),</span>
-<span id="cb53-110"><a href="#cb53-110" aria-hidden="true" tabindex="-1"></a>    <span class="at">Min_residual_variance =</span> <span class="fu">min</span>(<span class="fu">diag</span>(est<span class="sc">$</span>theta)),</span>
-<span id="cb53-111"><a href="#cb53-111" aria-hidden="true" tabindex="-1"></a>    <span class="at">Min_latent_eigenvalue =</span> <span class="fu">min</span>(<span class="fu">eigen</span>(mat, <span class="at">symmetric =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>values),</span>
-<span id="cb53-112"><a href="#cb53-112" aria-hidden="true" tabindex="-1"></a>    <span class="at">Min_implied_eigenvalue =</span> <span class="fu">min</span>(<span class="fu">eigen</span>(<span class="fu">fitted</span>(object)<span class="sc">$</span>cov, <span class="at">symmetric =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>values))</span>
-<span id="cb53-113"><a href="#cb53-113" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb53-114"><a href="#cb53-114" aria-hidden="true" tabindex="-1"></a>admissibility <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="at">ML =</span> <span class="fu">checks</span>(fit), <span class="at">MLR =</span> <span class="fu">checks</span>(fit_robust),</span>
-<span id="cb53-115"><a href="#cb53-115" aria-hidden="true" tabindex="-1"></a>                       <span class="at">Unity_boundary =</span> <span class="fu">checks</span>(fit_unity))</span>
-<span id="cb53-116"><a href="#cb53-116" aria-hidden="true" tabindex="-1"></a>alpha <span class="ot">&lt;-</span> <span class="cf">function</span>(mat) {</span>
-<span id="cb53-117"><a href="#cb53-117" aria-hidden="true" tabindex="-1"></a>  k <span class="ot">&lt;-</span> <span class="fu">ncol</span>(mat)</span>
-<span id="cb53-118"><a href="#cb53-118" aria-hidden="true" tabindex="-1"></a>  k <span class="sc">/</span> (k <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fu">sum</span>(<span class="fu">diag</span>(mat)) <span class="sc">/</span> <span class="fu">sum</span>(mat))</span>
-<span id="cb53-119"><a href="#cb53-119" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb53-120"><a href="#cb53-120" aria-hidden="true" tabindex="-1"></a>rel <span class="ot">&lt;-</span> <span class="cf">function</span>(group, object) {</span>
-<span id="cb53-121"><a href="#cb53-121" aria-hidden="true" tabindex="-1"></a>  sl <span class="ot">&lt;-</span> <span class="fu">subset</span>(<span class="fu">standardizedSolution</span>(object), op <span class="sc">==</span> <span class="st">&quot;=~&quot;</span>)</span>
-<span id="cb53-122"><a href="#cb53-122" aria-hidden="true" tabindex="-1"></a>  lambda <span class="ot">&lt;-</span> sl<span class="sc">$</span>est.std[<span class="fu">match</span>(group, sl<span class="sc">$</span>rhs)]</span>
-<span id="cb53-123"><a href="#cb53-123" aria-hidden="true" tabindex="-1"></a>  theta <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> lambda<span class="sc">^</span><span class="dv">2</span></span>
-<span id="cb53-124"><a href="#cb53-124" aria-hidden="true" tabindex="-1"></a>  direction <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(group <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;q10&quot;</span>,<span class="st">&quot;q11&quot;</span>,<span class="st">&quot;q12&quot;</span>), <span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>)</span>
-<span id="cb53-125"><a href="#cb53-125" aria-hidden="true" tabindex="-1"></a>  z <span class="ot">&lt;-</span> cc[group]</span>
-<span id="cb53-126"><a href="#cb53-126" aria-hidden="true" tabindex="-1"></a>  S <span class="ot">&lt;-</span> <span class="fu">cov</span>(z)</span>
-<span id="cb53-127"><a href="#cb53-127" aria-hidden="true" tabindex="-1"></a>  R <span class="ot">&lt;-</span> <span class="fu">cor</span>(z)</span>
-<span id="cb53-128"><a href="#cb53-128" aria-hidden="true" tabindex="-1"></a>  w <span class="ot">&lt;-</span> <span class="fu">tcrossprod</span>(direction)</span>
-<span id="cb53-129"><a href="#cb53-129" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">Indicators =</span> <span class="fu">length</span>(group),</span>
-<span id="cb53-130"><a href="#cb53-130" aria-hidden="true" tabindex="-1"></a>             <span class="at">Alpha_raw_as_coded =</span> <span class="fu">alpha</span>(S), <span class="at">Alpha_std_as_coded =</span> <span class="fu">alpha</span>(R),</span>
-<span id="cb53-131"><a href="#cb53-131" aria-hidden="true" tabindex="-1"></a>             <span class="at">Alpha_raw_keyed =</span> <span class="fu">alpha</span>(S <span class="sc">*</span> w), <span class="at">Alpha_std_keyed =</span> <span class="fu">alpha</span>(R <span class="sc">*</span> w),</span>
-<span id="cb53-132"><a href="#cb53-132" aria-hidden="true" tabindex="-1"></a>             <span class="at">CR_as_coded =</span> <span class="fu">sum</span>(lambda)<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> (<span class="fu">sum</span>(lambda)<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> <span class="fu">sum</span>(theta)),</span>
-<span id="cb53-133"><a href="#cb53-133" aria-hidden="true" tabindex="-1"></a>             <span class="at">CR_keyed =</span> <span class="fu">sum</span>(direction <span class="sc">*</span> lambda)<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span></span>
-<span id="cb53-134"><a href="#cb53-134" aria-hidden="true" tabindex="-1"></a>               (<span class="fu">sum</span>(direction <span class="sc">*</span> lambda)<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> <span class="fu">sum</span>(theta)),</span>
-<span id="cb53-135"><a href="#cb53-135" aria-hidden="true" tabindex="-1"></a>             <span class="at">AVE =</span> <span class="fu">mean</span>(lambda<span class="sc">^</span><span class="dv">2</span>), <span class="at">Min_loading =</span> <span class="fu">min</span>(lambda),</span>
-<span id="cb53-136"><a href="#cb53-136" aria-hidden="true" tabindex="-1"></a>             <span class="at">Max_loading =</span> <span class="fu">max</span>(lambda), <span class="at">Abs_loading_ge_50 =</span> <span class="fu">sum</span>(<span class="fu">abs</span>(lambda) <span class="sc">&gt;=</span> .<span class="dv">50</span>))</span>
-<span id="cb53-137"><a href="#cb53-137" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb53-138"><a href="#cb53-138" aria-hidden="true" tabindex="-1"></a>reliability <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="at">Employee =</span> <span class="fu">rel</span>(employee, fit), <span class="at">Operations =</span> <span class="fu">rel</span>(operations, fit))</span>
-<span id="cb53-139"><a href="#cb53-139" aria-hidden="true" tabindex="-1"></a>fl <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="fu">sqrt</span>(reliability<span class="sc">$</span>AVE[<span class="dv">1</span>]), corr<span class="sc">$</span>est.std, corr<span class="sc">$</span>est.std,</span>
-<span id="cb53-140"><a href="#cb53-140" aria-hidden="true" tabindex="-1"></a>               <span class="fu">sqrt</span>(reliability<span class="sc">$</span>AVE[<span class="dv">2</span>])), <span class="dv">2</span>,</span>
-<span id="cb53-141"><a href="#cb53-141" aria-hidden="true" tabindex="-1"></a>             <span class="at">dimnames =</span> <span class="fu">list</span>(<span class="fu">rownames</span>(reliability), <span class="fu">rownames</span>(reliability)))</span>
-<span id="cb53-142"><a href="#cb53-142" aria-hidden="true" tabindex="-1"></a>mi <span class="ot">&lt;-</span> <span class="fu">modificationIndices</span>(fit, <span class="at">sort. =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb53-143"><a href="#cb53-143" aria-hidden="true" tabindex="-1"></a>resid_cor <span class="ot">&lt;-</span> <span class="fu">lavResiduals</span>(fit, <span class="at">type =</span> <span class="st">&quot;cor.bollen&quot;</span>)<span class="sc">$</span>cov</span>
-<span id="cb53-144"><a href="#cb53-144" aria-hidden="true" tabindex="-1"></a>ij <span class="ot">&lt;-</span> <span class="fu">which</span>(<span class="fu">lower.tri</span>(resid_cor), <span class="at">arr.ind =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb53-145"><a href="#cb53-145" aria-hidden="true" tabindex="-1"></a>residuals <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">Item1 =</span> <span class="fu">rownames</span>(resid_cor)[ij[,<span class="dv">1</span>]],</span>
-<span id="cb53-146"><a href="#cb53-146" aria-hidden="true" tabindex="-1"></a>                        <span class="at">Item2 =</span> <span class="fu">colnames</span>(resid_cor)[ij[,<span class="dv">2</span>]],</span>
-<span id="cb53-147"><a href="#cb53-147" aria-hidden="true" tabindex="-1"></a>                        <span class="at">Residual =</span> resid_cor[ij])</span>
-<span id="cb53-148"><a href="#cb53-148" aria-hidden="true" tabindex="-1"></a>residuals <span class="ot">&lt;-</span> residuals[<span class="fu">order</span>(<span class="fu">abs</span>(residuals<span class="sc">$</span>Residual), <span class="at">decreasing =</span> <span class="cn">TRUE</span>), ]</span>
-<span id="cb53-149"><a href="#cb53-149" aria-hidden="true" tabindex="-1"></a>item_dictionary <span class="ot">&lt;-</span> <span class="fu">metadata</span>(prepared)</span>
-<span id="cb53-150"><a href="#cb53-150" aria-hidden="true" tabindex="-1"></a>item_dictionary <span class="ot">&lt;-</span> item_dictionary[<span class="fu">match</span>(items, item_dictionary<span class="sc">$</span>Variable), ]</span>
-<span id="cb53-151"><a href="#cb53-151" aria-hidden="true" tabindex="-1"></a>item_dictionary<span class="sc">$</span>Values[item_dictionary<span class="sc">$</span>Variable <span class="sc">==</span> <span class="st">&quot;q9_r&quot;</span>] <span class="ot">&lt;-</span></span>
-<span id="cb53-152"><a href="#cb53-152" aria-hidden="true" tabindex="-1"></a>  <span class="fu">paste</span>(q9_map<span class="sc">$</span>Reverse, q9_map<span class="sc">$</span>Category, <span class="at">collapse =</span> <span class="st">&quot;; &quot;</span>)</span>
-<span id="cb53-153"><a href="#cb53-153" aria-hidden="true" tabindex="-1"></a>item_dictionary<span class="sc">$</span>Missing_codes[item_dictionary<span class="sc">$</span>Variable <span class="sc">==</span> <span class="st">&quot;q12&quot;</span>] <span class="ot">&lt;-</span> <span class="st">&quot;3 = No answer (codebook)&quot;</span></span>
-<span id="cb53-154"><a href="#cb53-154" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">dir.exists</span>(<span class="st">&quot;results&quot;</span>)) {</span>
-<span id="cb53-155"><a href="#cb53-155" aria-hidden="true" tabindex="-1"></a>  outputs <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="st">&quot;measurement-item-dictionary&quot;</span> <span class="ot">=</span> item_dictionary,</span>
-<span id="cb53-156"><a href="#cb53-156" aria-hidden="true" tabindex="-1"></a>                  <span class="st">&quot;reverse-coding-audit&quot;</span> <span class="ot">=</span> q9_map, <span class="st">&quot;cfa-fit-summary&quot;</span> <span class="ot">=</span> comparison,</span>
-<span id="cb53-157"><a href="#cb53-157" aria-hidden="true" tabindex="-1"></a>                  <span class="st">&quot;standardized-loadings&quot;</span> <span class="ot">=</span> loading, <span class="st">&quot;reliability-validity-summary&quot;</span> <span class="ot">=</span> reliability,</span>
-<span id="cb53-158"><a href="#cb53-158" aria-hidden="true" tabindex="-1"></a>                  <span class="st">&quot;indicator-descriptives&quot;</span> <span class="ot">=</span> desc, <span class="st">&quot;residual-correlations&quot;</span> <span class="ot">=</span> residuals)</span>
-<span id="cb53-159"><a href="#cb53-159" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (name <span class="cf">in</span> <span class="fu">names</span>(outputs)) {</span>
-<span id="cb53-160"><a href="#cb53-160" aria-hidden="true" tabindex="-1"></a>    <span class="fu">write.csv</span>(outputs[[name]], <span class="fu">file.path</span>(<span class="st">&quot;results&quot;</span>, <span class="fu">paste0</span>(name, <span class="st">&quot;.csv&quot;</span>)))</span>
-<span id="cb53-161"><a href="#cb53-161" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb53-162"><a href="#cb53-162" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb53-163"><a href="#cb53-163" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-164"><a href="#cb53-164" aria-hidden="true" tabindex="-1"></a>lecture_alpha <span class="ot">&lt;-</span> <span class="fu">compRelSEM</span>(fit, <span class="at">tau.eq =</span> <span class="cn">TRUE</span>, <span class="at">obs.var =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb53-165"><a href="#cb53-165" aria-hidden="true" tabindex="-1"></a>lecture_cr <span class="ot">&lt;-</span> <span class="fu">compRelSEM</span>(fit)</span>
-<span id="cb53-166"><a href="#cb53-166" aria-hidden="true" tabindex="-1"></a>ave_package <span class="ot">&lt;-</span> <span class="fu">AVE</span>(fit, <span class="at">obs.var =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb53-167"><a href="#cb53-167" aria-hidden="true" tabindex="-1"></a>htmt_matrix <span class="ot">&lt;-</span> <span class="fu">htmt</span>(model, <span class="at">data =</span> cc, <span class="at">missing =</span> <span class="st">&quot;listwise&quot;</span>, <span class="at">absolute =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb53-168"><a href="#cb53-168" aria-hidden="true" tabindex="-1"></a>                   <span class="at">htmt2 =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb53-169"><a href="#cb53-169" aria-hidden="true" tabindex="-1"></a>unity_comparison <span class="ot">&lt;-</span> <span class="fu">lavTestLRT</span>(fit, fit_unity)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb53-107"><a href="#cb53-107" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">Converged =</span> <span class="fu">lavInspect</span>(object, <span class="st">&quot;converged&quot;</span>),</span>
+<span id="cb53-108"><a href="#cb53-108" aria-hidden="true" tabindex="-1"></a>    <span class="at">Free_SE_available =</span> <span class="fu">all</span>(<span class="fu">is.finite</span>(<span class="fu">sqrt</span>(<span class="fu">diag</span>(<span class="fu">vcov</span>(object))))),</span>
+<span id="cb53-109"><a href="#cb53-109" aria-hidden="true" tabindex="-1"></a>    <span class="at">Min_residual_variance =</span> <span class="fu">min</span>(<span class="fu">diag</span>(est<span class="sc">$</span>theta)),</span>
+<span id="cb53-110"><a href="#cb53-110" aria-hidden="true" tabindex="-1"></a>    <span class="at">Min_latent_eigenvalue =</span> <span class="fu">min</span>(<span class="fu">eigen</span>(mat, <span class="at">symmetric =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>values),</span>
+<span id="cb53-111"><a href="#cb53-111" aria-hidden="true" tabindex="-1"></a>    <span class="at">Min_implied_eigenvalue =</span> <span class="fu">min</span>(<span class="fu">eigen</span>(<span class="fu">fitted</span>(object)<span class="sc">$</span>cov, <span class="at">symmetric =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>values))</span>
+<span id="cb53-112"><a href="#cb53-112" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb53-113"><a href="#cb53-113" aria-hidden="true" tabindex="-1"></a>admissibility <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="at">ML =</span> <span class="fu">checks</span>(fit), <span class="at">MLR =</span> <span class="fu">checks</span>(fit_robust),</span>
+<span id="cb53-114"><a href="#cb53-114" aria-hidden="true" tabindex="-1"></a>                       <span class="at">Unity_boundary =</span> <span class="fu">checks</span>(fit_unity))</span>
+<span id="cb53-115"><a href="#cb53-115" aria-hidden="true" tabindex="-1"></a>alpha <span class="ot">&lt;-</span> <span class="cf">function</span>(mat) {</span>
+<span id="cb53-116"><a href="#cb53-116" aria-hidden="true" tabindex="-1"></a>  k <span class="ot">&lt;-</span> <span class="fu">ncol</span>(mat)</span>
+<span id="cb53-117"><a href="#cb53-117" aria-hidden="true" tabindex="-1"></a>  k <span class="sc">/</span> (k <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fu">sum</span>(<span class="fu">diag</span>(mat)) <span class="sc">/</span> <span class="fu">sum</span>(mat))</span>
+<span id="cb53-118"><a href="#cb53-118" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb53-119"><a href="#cb53-119" aria-hidden="true" tabindex="-1"></a>rel <span class="ot">&lt;-</span> <span class="cf">function</span>(group, object) {</span>
+<span id="cb53-120"><a href="#cb53-120" aria-hidden="true" tabindex="-1"></a>  sl <span class="ot">&lt;-</span> <span class="fu">subset</span>(<span class="fu">standardizedSolution</span>(object), op <span class="sc">==</span> <span class="st">&quot;=~&quot;</span>)</span>
+<span id="cb53-121"><a href="#cb53-121" aria-hidden="true" tabindex="-1"></a>  lambda <span class="ot">&lt;-</span> sl<span class="sc">$</span>est.std[<span class="fu">match</span>(group, sl<span class="sc">$</span>rhs)]</span>
+<span id="cb53-122"><a href="#cb53-122" aria-hidden="true" tabindex="-1"></a>  theta <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> lambda<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb53-123"><a href="#cb53-123" aria-hidden="true" tabindex="-1"></a>  direction <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(group <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;q10&quot;</span>,<span class="st">&quot;q11&quot;</span>,<span class="st">&quot;q12&quot;</span>), <span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>)</span>
+<span id="cb53-124"><a href="#cb53-124" aria-hidden="true" tabindex="-1"></a>  z <span class="ot">&lt;-</span> cc[group]</span>
+<span id="cb53-125"><a href="#cb53-125" aria-hidden="true" tabindex="-1"></a>  S <span class="ot">&lt;-</span> <span class="fu">cov</span>(z)</span>
+<span id="cb53-126"><a href="#cb53-126" aria-hidden="true" tabindex="-1"></a>  R <span class="ot">&lt;-</span> <span class="fu">cor</span>(z)</span>
+<span id="cb53-127"><a href="#cb53-127" aria-hidden="true" tabindex="-1"></a>  w <span class="ot">&lt;-</span> <span class="fu">tcrossprod</span>(direction)</span>
+<span id="cb53-128"><a href="#cb53-128" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">Indicators =</span> <span class="fu">length</span>(group),</span>
+<span id="cb53-129"><a href="#cb53-129" aria-hidden="true" tabindex="-1"></a>             <span class="at">Alpha_raw_as_coded =</span> <span class="fu">alpha</span>(S), <span class="at">Alpha_std_as_coded =</span> <span class="fu">alpha</span>(R),</span>
+<span id="cb53-130"><a href="#cb53-130" aria-hidden="true" tabindex="-1"></a>             <span class="at">Alpha_raw_keyed =</span> <span class="fu">alpha</span>(S <span class="sc">*</span> w), <span class="at">Alpha_std_keyed =</span> <span class="fu">alpha</span>(R <span class="sc">*</span> w),</span>
+<span id="cb53-131"><a href="#cb53-131" aria-hidden="true" tabindex="-1"></a>             <span class="at">CR_as_coded =</span> <span class="fu">sum</span>(lambda)<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> (<span class="fu">sum</span>(lambda)<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> <span class="fu">sum</span>(theta)),</span>
+<span id="cb53-132"><a href="#cb53-132" aria-hidden="true" tabindex="-1"></a>             <span class="at">CR_keyed =</span> <span class="fu">sum</span>(direction <span class="sc">*</span> lambda)<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span></span>
+<span id="cb53-133"><a href="#cb53-133" aria-hidden="true" tabindex="-1"></a>               (<span class="fu">sum</span>(direction <span class="sc">*</span> lambda)<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> <span class="fu">sum</span>(theta)),</span>
+<span id="cb53-134"><a href="#cb53-134" aria-hidden="true" tabindex="-1"></a>             <span class="at">AVE =</span> <span class="fu">mean</span>(lambda<span class="sc">^</span><span class="dv">2</span>), <span class="at">Min_loading =</span> <span class="fu">min</span>(lambda),</span>
+<span id="cb53-135"><a href="#cb53-135" aria-hidden="true" tabindex="-1"></a>             <span class="at">Max_loading =</span> <span class="fu">max</span>(lambda), <span class="at">Abs_loading_ge_50 =</span> <span class="fu">sum</span>(<span class="fu">abs</span>(lambda) <span class="sc">&gt;=</span> .<span class="dv">50</span>))</span>
+<span id="cb53-136"><a href="#cb53-136" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb53-137"><a href="#cb53-137" aria-hidden="true" tabindex="-1"></a>reliability <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="at">Employee =</span> <span class="fu">rel</span>(employee, fit), <span class="at">Operations =</span> <span class="fu">rel</span>(operations, fit))</span>
+<span id="cb53-138"><a href="#cb53-138" aria-hidden="true" tabindex="-1"></a>fl <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="fu">sqrt</span>(reliability<span class="sc">$</span>AVE[<span class="dv">1</span>]), corr<span class="sc">$</span>est.std, corr<span class="sc">$</span>est.std,</span>
+<span id="cb53-139"><a href="#cb53-139" aria-hidden="true" tabindex="-1"></a>               <span class="fu">sqrt</span>(reliability<span class="sc">$</span>AVE[<span class="dv">2</span>])), <span class="dv">2</span>,</span>
+<span id="cb53-140"><a href="#cb53-140" aria-hidden="true" tabindex="-1"></a>             <span class="at">dimnames =</span> <span class="fu">list</span>(<span class="fu">rownames</span>(reliability), <span class="fu">rownames</span>(reliability)))</span>
+<span id="cb53-141"><a href="#cb53-141" aria-hidden="true" tabindex="-1"></a>mi <span class="ot">&lt;-</span> <span class="fu">modificationIndices</span>(fit, <span class="at">sort. =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb53-142"><a href="#cb53-142" aria-hidden="true" tabindex="-1"></a>resid_cor <span class="ot">&lt;-</span> <span class="fu">lavResiduals</span>(fit, <span class="at">type =</span> <span class="st">&quot;cor.bollen&quot;</span>)<span class="sc">$</span>cov</span>
+<span id="cb53-143"><a href="#cb53-143" aria-hidden="true" tabindex="-1"></a>ij <span class="ot">&lt;-</span> <span class="fu">which</span>(<span class="fu">lower.tri</span>(resid_cor), <span class="at">arr.ind =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb53-144"><a href="#cb53-144" aria-hidden="true" tabindex="-1"></a>residuals <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">Item1 =</span> <span class="fu">rownames</span>(resid_cor)[ij[,<span class="dv">1</span>]],</span>
+<span id="cb53-145"><a href="#cb53-145" aria-hidden="true" tabindex="-1"></a>                        <span class="at">Item2 =</span> <span class="fu">colnames</span>(resid_cor)[ij[,<span class="dv">2</span>]],</span>
+<span id="cb53-146"><a href="#cb53-146" aria-hidden="true" tabindex="-1"></a>                        <span class="at">Residual =</span> resid_cor[ij])</span>
+<span id="cb53-147"><a href="#cb53-147" aria-hidden="true" tabindex="-1"></a>residuals <span class="ot">&lt;-</span> residuals[<span class="fu">order</span>(<span class="fu">abs</span>(residuals<span class="sc">$</span>Residual), <span class="at">decreasing =</span> <span class="cn">TRUE</span>), ]</span>
+<span id="cb53-148"><a href="#cb53-148" aria-hidden="true" tabindex="-1"></a>item_dictionary <span class="ot">&lt;-</span> <span class="fu">metadata</span>(prepared)</span>
+<span id="cb53-149"><a href="#cb53-149" aria-hidden="true" tabindex="-1"></a>item_dictionary <span class="ot">&lt;-</span> item_dictionary[<span class="fu">match</span>(items, item_dictionary<span class="sc">$</span>Variable), ]</span>
+<span id="cb53-150"><a href="#cb53-150" aria-hidden="true" tabindex="-1"></a>item_dictionary<span class="sc">$</span>Values[item_dictionary<span class="sc">$</span>Variable <span class="sc">==</span> <span class="st">&quot;q9_r&quot;</span>] <span class="ot">&lt;-</span></span>
+<span id="cb53-151"><a href="#cb53-151" aria-hidden="true" tabindex="-1"></a>  <span class="fu">paste</span>(q9_map<span class="sc">$</span>Reverse, q9_map<span class="sc">$</span>Category, <span class="at">collapse =</span> <span class="st">&quot;; &quot;</span>)</span>
+<span id="cb53-152"><a href="#cb53-152" aria-hidden="true" tabindex="-1"></a>item_dictionary<span class="sc">$</span>Missing_codes[item_dictionary<span class="sc">$</span>Variable <span class="sc">==</span> <span class="st">&quot;q12&quot;</span>] <span class="ot">&lt;-</span> <span class="st">&quot;3 = No answer (codebook)&quot;</span></span>
+<span id="cb53-153"><a href="#cb53-153" aria-hidden="true" tabindex="-1"></a><span class="fu">dir.create</span>(<span class="st">&quot;results&quot;</span>, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb53-154"><a href="#cb53-154" aria-hidden="true" tabindex="-1"></a>outputs <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="st">&quot;measurement-item-dictionary&quot;</span> <span class="ot">=</span> item_dictionary,</span>
+<span id="cb53-155"><a href="#cb53-155" aria-hidden="true" tabindex="-1"></a>                <span class="st">&quot;reverse-coding-audit&quot;</span> <span class="ot">=</span> q9_map, <span class="st">&quot;cfa-fit-summary&quot;</span> <span class="ot">=</span> comparison,</span>
+<span id="cb53-156"><a href="#cb53-156" aria-hidden="true" tabindex="-1"></a>                <span class="st">&quot;standardized-loadings&quot;</span> <span class="ot">=</span> loading, <span class="st">&quot;reliability-validity-summary&quot;</span> <span class="ot">=</span> reliability,</span>
+<span id="cb53-157"><a href="#cb53-157" aria-hidden="true" tabindex="-1"></a>                <span class="st">&quot;indicator-descriptives&quot;</span> <span class="ot">=</span> desc, <span class="st">&quot;residual-correlations&quot;</span> <span class="ot">=</span> residuals)</span>
+<span id="cb53-158"><a href="#cb53-158" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (name <span class="cf">in</span> <span class="fu">names</span>(outputs)) {</span>
+<span id="cb53-159"><a href="#cb53-159" aria-hidden="true" tabindex="-1"></a>  <span class="fu">write.csv</span>(outputs[[name]], <span class="fu">file.path</span>(<span class="st">&quot;results&quot;</span>, <span class="fu">paste0</span>(name, <span class="st">&quot;.csv&quot;</span>)))</span>
+<span id="cb53-160"><a href="#cb53-160" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb53-161"><a href="#cb53-161" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb53-162"><a href="#cb53-162" aria-hidden="true" tabindex="-1"></a>lecture_alpha <span class="ot">&lt;-</span> <span class="fu">compRelSEM</span>(fit, <span class="at">tau.eq =</span> <span class="cn">TRUE</span>, <span class="at">obs.var =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb53-163"><a href="#cb53-163" aria-hidden="true" tabindex="-1"></a>lecture_cr <span class="ot">&lt;-</span> <span class="fu">compRelSEM</span>(fit)</span>
+<span id="cb53-164"><a href="#cb53-164" aria-hidden="true" tabindex="-1"></a>ave_package <span class="ot">&lt;-</span> <span class="fu">AVE</span>(fit, <span class="at">obs.var =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb53-165"><a href="#cb53-165" aria-hidden="true" tabindex="-1"></a>htmt_matrix <span class="ot">&lt;-</span> <span class="fu">htmt</span>(model, <span class="at">data =</span> cc, <span class="at">missing =</span> <span class="st">&quot;listwise&quot;</span>, <span class="at">absolute =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb53-166"><a href="#cb53-166" aria-hidden="true" tabindex="-1"></a>                   <span class="at">htmt2 =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb53-167"><a href="#cb53-167" aria-hidden="true" tabindex="-1"></a>unity_comparison <span class="ot">&lt;-</span> <span class="fu">lavTestLRT</span>(fit, fit_unity)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="import-metadata-and-runtime" class="level3" data-number="14.3">
 <h3 data-number="14.3" class="anchored" data-anchor-id="import-metadata-and-runtime"><span class="header-section-number">14.3</span> Import metadata and runtime</h3>
