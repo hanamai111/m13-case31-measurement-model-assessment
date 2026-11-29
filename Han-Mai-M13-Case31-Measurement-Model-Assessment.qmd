@@ -1,0 +1,289 @@
+---
+title: "Case 31: Measurement Model Assessment"
+subtitle: "Employees Federal Credit Union"
+author: "Han Mai"
+date: today
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-title: "Contents"
+    toc-depth: 3
+    number-sections: true
+    smooth-scroll: true
+    embed-resources: true
+    code-copy: true
+    code-fold: false
+execute:
+  echo: true
+  warning: true
+  message: false
+---
+
+IBM 6500 · Cal Poly Pomona · Dr. Jae Min Jung
+
+```{r}
+source("analysis.R")
+```
+
+## Summary
+
+I tested whether four employee-proficiency items and eight operational-effectiveness items support two correlated reflective factors. The course's cleaned SPSS file contains `r nrow(prepared)` records. The original numeric-score maximum-likelihood (ML) CFA used `r nrow(cc)` complete cases and converged with admissible estimates. The joint model fit poorly. Employee ratings showed consistent loadings and stronger reliability and convergence. The operational items did not form a sufficiently coherent scale, and their shared variance with employee proficiencies exceeded their own average variance extracted. The specified two-factor measurement model requires refinement before structural hypothesis testing.
+
+## Case and learning notes
+
+Case 31 examines how members view staff and credit-union operations. In a reflective CFA, a latent trait is modeled as the source of common variation among its observed indicators, alongside item-specific residual variation. EFA investigates plausible groupings. CFA evaluates a specified grouping and its implied covariance restrictions. A measurement model links constructs to items. A structural model estimates hypothesized relationships among variables after the measurement structure is evaluated.
+
+The Realistic Ads demonstrations used lavaan to inspect standardized solutions, global fit and local discrepancies. Part 2 demonstrates latent-variable scaling, modification indices and expected parameter changes, coefficient alpha and composite reliability, AVE, comparing square roots of AVEs with correlations, and comparing an unrestricted factor association with a unity-constrained model. The Week 13 supplement explicitly separates measurement assessment (M13) from structural hypothesis testing (M15).
+
+The earlier Case 31 EFA considered Q3–Q6 and Q31–Q34 separately. The employee result supported a common score, while the operational subset showed uneven loadings and a boundary uniqueness for Q32. Neither earlier analysis tested the required eight-item operations factor jointly with employee proficiencies. The M11 CFA and M13 SEM notes informed the lavaan workflow and the distinction between estimating with a particular scale and requesting standardized output. Their datasets and model coefficients are separate from this analysis.
+
+## Measurement inventory
+
+| Items | Content and original scale | Direction and use |
+|---|---|---|
+| Q3, Q4, Q5, Q6 | Courtesy, helpfulness, professionalism and availability, respectively. Ordered agreement, 1 strongly disagree to 5 strongly agree. | Higher is more favorable. Each describes one facet of member-facing employee skills or availability. |
+| Q9 / Q9r | Financial-statement frequency, 1 too often through 5 never. | Verified supplied reversal. Higher reversed scores indicate more frequent delivery. About right is the middle category, so this direction cannot be interpreted as increasing satisfaction across the full scale. |
+| Q10 | Accuracy of statements, 1 excellent through 4 poor. | Higher is less favorable. Keep raw Q10 as specified in the M13 model. The broader analysis table uses Q10r for other analyses. |
+| Q11 | Whether the statement is easy to understand, 1 yes and 2 no. | Higher is less favorable. Binary indicator of statement usability. |
+| Q12 | Whether accounts are maintained confidentially, 1 yes and 2 no. Codebook code 3 is no answer. | Higher substantive code is less favorable. Treat 3 as missing. This binary item covers account handling. |
+| Q31, Q32, Q33, Q34 | Personnel confidentiality, prompt loan processing, services meeting members' needs and ease of completing applications, respectively. Ordered agreement, 1–5. | Higher is more favorable. These items sample privacy, efficiency, service relevance and ease of use. |
+
+The case analysis key connects the employee items with R3 and the employee component of the residence comparison in R4. R6 describes operations, and R4 compares individual operational ratings by residence. The two factors can correlate because staff interactions are part of the service experience, while the credit union can still perform differently on processes and employee service. Residence (Q38), overall ratings (Q7, Q8, Q37), loan-rate comparison (Q30), and individual service awareness responses (Q13–Q26) are observed measures. The broader key uses descriptive summaries, one-sample or independent-group comparisons, cross-tabs, and related hypothesis tests for these outcomes. The Q37 overall management rating and Q30 rate comparison are outside the required CFA. No structural hypothesis is estimated here.
+
+## Data preparation and reverse coding
+
+The course lists `Case 31 Data_efcu_1.sav` as raw and `Case 31 Data_efcu_4.sav` as cleaned. I compare original scores across both imports and use the latter because it contains the supplied reverse code. The SPSS file defines the analysis population available here. Earlier course work flagged a mismatch between the case narrative's historical return count and the file count, so the analysis denominators come directly from the supplied files. The original files are preserved.
+
+```{r}
+kable(data.frame(File = basename(files),
+                 Observations = c(nrow(raw), nrow(prepared)),
+                 Variables = c(ncol(raw), ncol(prepared))))
+kable(data.frame(Item = names(same_raw), Same_scores = unname(same_raw)))
+kable(item_dictionary)
+```
+
+Q9 reverses the documented codes by `6 - q9`. Equality is checked for the entire vector against the supplied `q9_r`, including missing positions. All observed responses were either about right or not often enough. The observed variation therefore captures that narrow distinction. The reversal maps the full documented scale without extrapolating the observed two-category range.
+
+```{r}
+kable(q9_map)
+q9_cross
+table(Raw_missing = is.na(q9), Reverse_missing = is.na(q9r))
+kable(desc, digits = 2)
+table(Missing_indicators = rowSums(is.na(d)))
+```
+
+The validated data preserve numeric codes rather than factor integers. Q12's `r nonanswer` nonanswers account for the complete-case exclusions. Complete-case ML gives a consistent set of sample moments across items and fits the conventional course example. It can introduce selection bias when answering Q12 is related to the responses or underlying constructs. The data do not establish that the excluded cases are missing completely at random.
+
+```{r}
+#| label: fig-responses
+#| fig-cap: "Distribution of observed substantive responses, including unused valid levels."
+ggplot(frequencies, aes(Code, Count)) +
+  geom_col(fill = "#22636A", width = .76) +
+  facet_wrap(~ factor(Item, levels = items), ncol = 4) +
+  scale_x_continuous(breaks = 1:5) +
+  labs(x = "Recorded code", y = "Responses") +
+  theme_minimal()
+```
+
+Q11 has only three no responses in the full file. Most employee items concentrate toward the high end, Q10 concentrates in excellent and good, and q9_r uses two of its five levels. Some valid categories are empty and some have one or two responses. No item has zero variance. The correlation heatmap uses the analysis sample and preserves the original signs. Standardization is an output transformation and does not justify treating ordered or binary responses as Gaussian.
+
+```{r}
+#| label: fig-correlation
+#| fig-cap: "Pearson correlations on the common analysis sample."
+heat <- as.data.frame(as.table(cor(cc[items])))
+ggplot(heat, aes(Var1, Var2, fill = Freq)) +
+  geom_tile() +
+  scale_fill_gradient2(low = "#923826", mid = "white", high = "#225B72",
+                       limits = c(-1, 1), name = "r") +
+  coord_equal() +
+  labs(x = NULL, y = NULL) +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+```
+
+## Original specification and identification
+
+```{r}
+cat(model)
+summary(fit, fit.measures = TRUE, standardized = TRUE, rsquare = TRUE)
+```
+
+The model specifies two correlated factors and independent indicator residuals. Both latent variances are fixed to one (`std.lv = TRUE`). All 12 loadings are estimated. An equivalent marker parameterization fixes one loading on each factor and estimates both latent variances. Sign remains a matter of orientation. Positive loadings for Q3–Q6 and core agreement indicators in operations orient the two factors toward favorable ratings. Lower raw Q10 and Q11 values are favorable, so their negative loadings are expected in this orientation. Q12's near-zero estimate carries little directional information.
+
+The 12-item covariance matrix supplies 78 moments. Twelve loadings, 12 residual variances and one factor covariance give `r fitMeasures(fit, "npar")` free parameters and `r fitMeasures(fit, "df")` degrees of freedom. Convergence, finite free-parameter standard errors, positive residual variances and positive minimum eigenvalues of the latent and implied covariance matrices support admissibility of the primary fit. Standardized loadings are all within unit magnitude. The printed environment warnings concern the installed package builds and the local R patch version. The model checks below concern estimation.
+
+## Global fit and estimator sensitivity
+
+```{r}
+kable(admissibility, digits = 4)
+guidelines <- c("Exact-fit test", "Model restrictions", "Exact-fit p-value",
+                "≥ .90, stronger ≥ .95", "≥ .90, stronger ≥ .95",
+                "≤ .08, stronger ≤ .06", "90% interval lower limit",
+                "90% interval upper limit", "≤ .08")
+outcomes <- c("Large discrepancy", "Overidentified", "Reject exact fit",
+              "Low", "Low", "Elevated", "Above .08", "High", "Elevated")
+kable(data.frame(Index = fit_keys[-1],
+                 Result = unname(fitMeasures(fit, fit_keys[-1])),
+                 Guideline = guidelines, Interpretation = outcomes), digits = 4)
+kable(data.frame(Index = names(robust_fit), Value = unname(robust_fit)), digits = 4)
+```
+
+All four approximate indices indicate misfit, and the RMSEA interval places even its lower limit above .08. The chi-square test is sensitive to sample size and its reference distribution assumes suitable data and model conditions. At 53 degrees of freedom, the RMSEA concern here is not analogous to the one-degree-of-freedom example in the earlier SEM note. Robust ML on the same cases preserves the numerical-score specification and leads to the same judgment using a scaled chi-square and robust CFI, TLI and RMSEA. It does not turn binary responses into continuous measurements. Sparse or empty categories make a full polychoric approach unstable. Numeric ML is useful for matching the demonstration and assessing the specified structure, with that limitation.
+
+## Loadings and indicator reliability
+
+```{r}
+kable(loading, digits = 3)
+```
+
+The table gives unstandardized-inference columns and `std.all` for practical size. At .05, all employee items load significantly. Each explains about 44% to 75% of its variance. Q32 is the only operational indicator at or above .50 in absolute terms. Q10 is weak in magnitude despite its significant loading. Q11 and Q31 also illustrate statistically detectable but practically small loadings. Q9r, Q12 and Q34 have p-values above .05. Q12's explained variance rounds to nearly zero. The magnitude labels use the Canvas thresholds. Their interpretation depends on the item direction and content.
+
+```{r}
+#| label: fig-loadings
+#| fig-cap: "Standardized loadings and 95% Wald intervals. Dashed lines mark the ±.50 magnitude references."
+sl <- subset(st, op == "=~")
+ggplot(sl, aes(est.std, factor(rhs, levels = rev(items)))) +
+  geom_vline(xintercept = c(-.5, .5), linetype = "dashed", colour = "#858585") +
+  geom_vline(xintercept = 0, colour = "#BCBCBC") +
+  geom_segment(aes(x = ci.lower, xend = ci.upper, yend = factor(rhs, levels = rev(items))),
+               colour = "#22636A", linewidth = .65) +
+  geom_point(colour = "#22636A", size = 2.2) +
+  facet_grid(lhs ~ ., scales = "free_y", space = "free_y") +
+  labs(x = "Standardized loading", y = NULL) + theme_minimal()
+```
+
+```{r}
+#| label: fig-path
+#| fig-cap: "Original correlated CFA. Arrows show standardized loadings. The curve shows the latent correlation."
+diagram <- transform(loading,
+  x = rep(c(1, 3), c(4, 8)),
+  end = c(seq(.35, 1.65, length.out = 4), seq(2.25, 3.75, length.out = 8)),
+  label = sprintf("%.2f", std.all))
+colors <- c("Employee_Proficiencies" = "#225B72",
+            "Operational_Effectiveness" = "#22636A")
+ggplot(diagram) +
+  annotate("curve", x = 1.44, xend = 2.50, y = 1, yend = 1,
+           curvature = -.35, arrow = grid::arrow(ends = "both",
+           length = grid::unit(2, "mm")), colour = "#42515A") +
+  annotate("text", x = 2, y = 1.14, label = sprintf("r = %.2f", corr$est.std)) +
+  geom_segment(aes(x = x, xend = end, y = .91, yend = .09, colour = lhs),
+               arrow = grid::arrow(length = grid::unit(1.7, "mm")), linewidth = .42) +
+  geom_label(aes(x = (x + end)/2, y = .5, label = label, colour = lhs),
+             size = 2.6, label.padding = grid::unit(.07, "lines"), linewidth = 0) +
+  geom_label(aes(x = end, y = .01, label = rhs, colour = lhs), size = 2.8,
+             label.padding = grid::unit(.12, "lines")) +
+  annotate("label", x = c(1, 3), y = 1,
+           label = c("Employee Proficiencies", "Operational Effectiveness"),
+           size = 3.1, fill = "#F4F8F8") +
+  scale_colour_manual(values = colors, guide = "none") +
+  coord_cartesian(xlim = c(.18, 3.91), ylim = c(-.04, 1.20)) +
+  theme_void()
+```
+
+## Reliability and convergent validity
+
+```{r}
+kable(reliability, digits = 3)
+lecture_alpha
+lecture_cr
+ave_package
+```
+
+The lecture approach uses `compRelSEM()` with tau-equivalence and observed composite variance for alpha, and defaults for congeneric composite reliability. The raw alpha estimates agree with direct covariance-based alpha on these cases. Alpha assumes conditions such as uncorrelated errors and essentially tau-equivalent items for the usual reliability interpretation. Raw alpha and lecture CR use the items' score units. Standardized CR uses squared sums of standardized loadings and model residual variances. The two CR definitions therefore weight these mixed-format items differently.
+
+For a score-interpretation sensitivity check, the keyed columns align Q10, Q11 and Q12 so that favorable responses have the higher direction. The CFA inputs remain as specified. Q9r retains its supplied direction. The keyed operational estimates improve but remain far below .70. These numbers do not support constructing a common operational score. Employee alpha and CR are near .85–.86, and standardized AVE exceeds .50. Employee convergence appears substantially better, qualified by the joint model's global misfit and local residual discrepancies. Operations averages only about 13% explained indicator variance. Low AVE and uneven loadings suggest weak convergence and differing content domains. The package AVE on model-implied raw variances differs slightly because its variance weighting is different from the equally weighted mean of standardized squared loadings demonstrated in class.
+
+## Discriminant validity
+
+```{r}
+kable(corr, digits = 3)
+kable(fl, digits = 3)
+corr$est.std^2
+htmt_matrix
+```
+
+The moderate-to-high positive correlation has a 95% interval that excludes zero and lies below unity under the fitted model's Wald approximation. Its square is about .460. The employee square root of AVE exceeds the correlation, but operations does not pass that comparison. The theoretical constructs are distinguishable in content. This sample gives mixed empirical separation evidence because the operations factor explains relatively little of its own indicators.
+
+Supplementary traditional HTMT uses absolute Pearson correlations and the same listwise cases. Its roughly .60 result is below common .85–.90 reference values. Sparse binary categories and heterogeneous within-factor correlations limit the interpretation, especially given weak convergence. HTMT supports separation under this calculation while the AVE comparison specifically flags the weak operational construct.
+
+```{r}
+cat(constrained_model)
+kable(comparison, digits = 4)
+unity_comparison
+```
+
+As in the lecture, I constrained the correlation to one with both latent variances fixed at one. This uses the same observations and indicators. Its discrepancy increases by about 6.55. The ordinary difference p-value is printed to reproduce the demonstration, but perfect correlation is on the boundary and makes the latent covariance singular, as the eigenvalue check shows. The usual regular chi-square reference is therefore only descriptive here. The constrained fit is a diagnostic of perfect overlap. Separate-factor reliability and validity have no distinct-factor interpretation under that constraint. Neither this comparison nor HTMT repairs the original measurement misfit.
+
+## Local diagnostics and interpretation
+
+```{r}
+kable(head(mi, 10), digits = 3)
+kable(head(residuals, 10), digits = 3)
+```
+
+The largest operational residual correlations include loan-processing speed with application simplicity, and statement accuracy with statement comprehensibility. Shared content plausibly contributes, as the corresponding residual covariance suggestions indicate. Q12 and Q33 also show more association than the model reproduces. Employee courtesy and helpfulness have the largest modification index. A modification index approximates the improvement from freeing one restriction under the fitted model, while the expected parameter change estimates its size and sign. These diagnostics are sensitive to the sample and do not establish local dependence as a true parameter. The eight operations indicators span statement delivery and quality, privacy, application processes, and service relevance. Sparse answers and mixed formats also complicate a single reflective interpretation. No item omissions, cross-loadings, or residual covariances were fitted. A split into narrower factors would require a defensible item inventory and separate identification checks.
+
+## Practice and application
+
+The verified Canvas M13 page specifies an exact-text rule for a required question set. Its observable steps are grouped below by task. The Realistic Ads recording also contains demonstrations and exercises for its own project. The inventory distinguishes those from Case 31. The linked pages and the module listing did not expose a separate written M13 question set.
+
+### Canvas M13 applied tasks
+
+**Verify the coding and direction of Q9r.**
+
+The reverse-coding code and cross-tabulation above show that all 128 supplied scores match the documented 1–5 reversal. Q9r was retained as `q9_r`. The midscale frequency optimum limits interpretation as a linear satisfaction score.
+
+**Estimate and assess the hypothesized measurement model.**
+
+The executable R analysis above estimates the original 12-indicator model, checks scaling and admissibility, and reports global fit, loadings and local discrepancies. Convergence establishes that estimation finished. The poor fit and weak operations loadings materially limit the proposed structure.
+
+**Assess construct reliability, validity and readiness.**
+
+The alpha, CR, AVE, factor-correlation and diagnostic comparisons above collectively support employee proficiency more strongly than operational effectiveness. The joint measurement model requires further refinement before structural testing.
+
+### Realistic Ads demonstration exercises
+
+At approximately 2:21–2:23 in Part 2, Dr. Jung asks learners to fit the six civic-consciousness items separately and inspect the specification step by step. At approximately 3:44–3:46, he asks learners to repeat the discriminant validity exercise using the original Model 1-1. These are paraphrased demonstration prompts. Their data and full model syntax were not verified from a downloadable Realistic Ads project archive, so their numerical answers are unavailable. The corresponding methods are applied to Case 31 above: retain the original model, inspect item coherence, and assess empirically distinguishable factors through AVE, correlation and the constrained diagnostic. The Realistic Ads exercises are distinct from the required Case 31 model.
+
+## Conclusion
+
+**Requires additional measurement refinement.** The estimated model is identified, converged and admissible, but its overall fit and operational measurement quality are inadequate for testing structural relationships as specified. Employee proficiency is the stronger candidate for a reflective construct. Operations coverage is broad and includes a middle-optimum statement-frequency item and two binary responses. Its weak loadings, low consistency, low CR and low AVE make a single reflective operational-effectiveness score difficult to defend. The factor correlation suggests shared service perceptions while the weak operations AVE leaves separation incompletely established. Before M15, clarify the operational construct, consider theoretically defensible observed items or develop a better item set, and validate the revised measurement structure on independent data. This analysis does not establish causal effects.
+
+## References
+
+- Jung, J. M. IBM 6500. [M13 assignment record](https://canvas.cpp.edu/courses/143274/assignments/1563912), [measurement assessment instructions](https://canvas.cpp.edu/courses/143274/modules/items/5573740), and [Week 13 clarification](https://canvas.cpp.edu/courses/143274/modules/items/5633326).
+- Jung, J. M. Realistic Ads CFA demonstrations. [Part 1](https://canvas.cpp.edu/courses/143274/modules/items/5573752) and [Part 2](https://canvas.cpp.edu/courses/143274/modules/items/5573739).
+- IBM 6500. Employees Federal Credit Union questionnaire and codebook, data-analysis tables and cleaned SPSS data. [Case 31 files](https://canvas.cpp.edu/courses/143274/modules/items/5422955).
+- Rosseel, Y. [lavaan CFA tutorial](https://lavaan.ugent.be/tutorial/cfa.html).
+- semTools contributors. [Package reference](https://cran.r-project.org/package=semTools).
+- Mai, H. [M13 SEM Study Note](https://hanamai111.github.io/m13-sem-study-note/). The Canvas M13 instructions supply the loading-magnitude guidelines used here.
+
+## Appendix: Reproducibility and Publication Links
+
+- GitHub Repository: [m13-case31-measurement-model-assessment](https://github.com/hanamai111/m13-case31-measurement-model-assessment).
+- GitHub Pages: [Case 31 Measurement Model Assessment](https://hanamai111.github.io/m13-case31-measurement-model-assessment/).
+
+Authorized readers can obtain `Case 31 Data_efcu_1.sav` from the [raw file listing](https://canvas.cpp.edu/courses/143274/modules/items/5422706) and `Case 31 Data_efcu_4.sav` from the [cleaned file listing](https://canvas.cpp.edu/courses/143274/files/17028090/preview). Place both original files in the local `data/` directory or set `CASE31_DATA_DIR`. The project includes the R script and aggregate CSV outputs. Respondent records and course media are excluded.
+
+### Lecture and source coverage
+
+I read the three required Canvas pages, assignment record, Week 13 clarification and Case 31 references. The printed questionnaire was checked against Exhibits 31.1–31.2. The course key treats the R4c/Q10 version as Q10r. The primary CFA follows the M13 specification with raw Q10. The Kaltura transcript cue lists span the start through 1:00:27 and 3:46:39. I searched both and reviewed targeted excerpts on fit, scaling, modification indices, reliability, convergent validity, the AVE/correlation criterion, and the unity comparison. I checked the Part 2 player near 3:44:42 for the closing demonstration. The recordings were not watched continuously. The automated captions contain transcription errors. A separately distributed Realistic Ads project script, standalone written exercise sheet, and exact wording for the two oral demonstration exercises were not verified.
+
+### Executable analysis script
+
+```{r}
+#| echo: false
+#| results: asis
+cat("\n```r\n", paste(readLines("analysis.R"), collapse = "\n"), "\n```\n", sep = "")
+```
+
+### Import metadata and runtime
+
+```{r}
+kable(metadata(raw))
+kable(metadata(prepared))
+sapply(c("haven", "lavaan", "knitr", "ggplot2", "semTools"),
+       function(p) as.character(packageVersion(p)))
+sessionInfo()
+```
