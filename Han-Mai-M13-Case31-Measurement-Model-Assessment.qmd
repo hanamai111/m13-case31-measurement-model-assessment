@@ -273,12 +273,6 @@ The alpha, CR, AVE, factor-correlation and diagnostic comparisons above collecti
 
 Authorized readers can obtain `Case 31 Data_efcu_1.sav` from the [raw file listing](https://canvas.cpp.edu/courses/143274/modules/items/5422706) and `Case 31 Data_efcu_4.sav` from the [cleaned file listing](https://canvas.cpp.edu/courses/143274/files/17028090/preview). Place both original files in the local `data/` directory or set `CASE31_DATA_DIR`. The project includes the R script and aggregate CSV outputs. Respondent records and course media are excluded.
 
-### Lecture and source coverage
-
-I reviewed the two available Kaltura transcript panels and targeted captioned excerpts. Part 1 exposes 696 parsed cues from 00:03 through 1:00:27, and Part 2 exposes 2,530 from the start through 3:46:39. I searched the available tracks for assignments, materials and method instructions. I inspected Part 1 near 44:32 and 53:06 and Part 2 near 19:39, 2:22:47, 3:03:27, 3:40:24 and 3:44:42. The recordings were not watched straight through. The automatic transcripts contain errors, and the quoted lines are short caption excerpts rather than a verified written question set.
-
-I checked the current Canvas module listings and graded assignment, the separate [M13 SEM Notebook](https://canvas.cpp.edu/courses/143274/modules/items/5548821), the Week 13 clarification, and the linked CCIDM workshop page and slide source. Part 2 points to a dataset on Canvas around 19:39. I could not verify a matching accessible dataset, complete exercise script or written solution in the current materials. The workshop repository contains slide files and presentation assets. It does not provide a verified package for the two lecture exercises.
-
 ### Official requirement check
 
 | Canvas requirement | Evidence in this report |

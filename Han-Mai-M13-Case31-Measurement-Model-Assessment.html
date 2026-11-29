@@ -2232,10 +2232,9 @@ vertical-align: -.125em;
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">13</span> References</a></li>
   <li><a href="#appendix-reproducibility-and-publication-links" id="toc-appendix-reproducibility-and-publication-links" class="nav-link" data-scroll-target="#appendix-reproducibility-and-publication-links"><span class="header-section-number">14</span> Appendix: Reproducibility and Publication Links</a>
   <ul class="collapse">
-  <li><a href="#lecture-and-source-coverage" id="toc-lecture-and-source-coverage" class="nav-link" data-scroll-target="#lecture-and-source-coverage"><span class="header-section-number">14.1</span> Lecture and source coverage</a></li>
-  <li><a href="#official-requirement-check" id="toc-official-requirement-check" class="nav-link" data-scroll-target="#official-requirement-check"><span class="header-section-number">14.2</span> Official requirement check</a></li>
-  <li><a href="#executable-analysis-script" id="toc-executable-analysis-script" class="nav-link" data-scroll-target="#executable-analysis-script"><span class="header-section-number">14.3</span> Executable analysis script</a></li>
-  <li><a href="#import-metadata-and-runtime" id="toc-import-metadata-and-runtime" class="nav-link" data-scroll-target="#import-metadata-and-runtime"><span class="header-section-number">14.4</span> Import metadata and runtime</a></li>
+  <li><a href="#official-requirement-check" id="toc-official-requirement-check" class="nav-link" data-scroll-target="#official-requirement-check"><span class="header-section-number">14.1</span> Official requirement check</a></li>
+  <li><a href="#executable-analysis-script" id="toc-executable-analysis-script" class="nav-link" data-scroll-target="#executable-analysis-script"><span class="header-section-number">14.2</span> Executable analysis script</a></li>
+  <li><a href="#import-metadata-and-runtime" id="toc-import-metadata-and-runtime" class="nav-link" data-scroll-target="#import-metadata-and-runtime"><span class="header-section-number">14.3</span> Import metadata and runtime</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -4117,13 +4116,8 @@ Operational_Effectiveness    0.6    1.0</code></pre>
 <li>GitHub Pages: <a href="https://hanamai111.github.io/m13-case31-measurement-model-assessment/">Case 31 Measurement Model Assessment</a>.</li>
 </ul>
 <p>Authorized readers can obtain <code>Case 31 Data_efcu_1.sav</code> from the <a href="https://canvas.cpp.edu/courses/143274/modules/items/5422706">raw file listing</a> and <code>Case 31 Data_efcu_4.sav</code> from the <a href="https://canvas.cpp.edu/courses/143274/files/17028090/preview">cleaned file listing</a>. Place both original files in the local <code>data/</code> directory or set <code>CASE31_DATA_DIR</code>. The project includes the R script and aggregate CSV outputs. Respondent records and course media are excluded.</p>
-<section id="lecture-and-source-coverage" class="level3" data-number="14.1">
-<h3 data-number="14.1" class="anchored" data-anchor-id="lecture-and-source-coverage"><span class="header-section-number">14.1</span> Lecture and source coverage</h3>
-<p>I reviewed the two available Kaltura transcript panels and targeted captioned excerpts. Part 1 exposes 696 parsed cues from 00:03 through 1:00:27, and Part 2 exposes 2,530 from the start through 3:46:39. I searched the available tracks for assignments, materials and method instructions. I inspected Part 1 near 44:32 and 53:06 and Part 2 near 19:39, 2:22:47, 3:03:27, 3:40:24 and 3:44:42. The recordings were not watched straight through. The automatic transcripts contain errors, and the quoted lines are short caption excerpts rather than a verified written question set.</p>
-<p>I checked the current Canvas module listings and graded assignment, the separate <a href="https://canvas.cpp.edu/courses/143274/modules/items/5548821">M13 SEM Notebook</a>, the Week 13 clarification, and the linked CCIDM workshop page and slide source. Part 2 points to a dataset on Canvas around 19:39. I could not verify a matching accessible dataset, complete exercise script or written solution in the current materials. The workshop repository contains slide files and presentation assets. It does not provide a verified package for the two lecture exercises.</p>
-</section>
-<section id="official-requirement-check" class="level3" data-number="14.2">
-<h3 data-number="14.2" class="anchored" data-anchor-id="official-requirement-check"><span class="header-section-number">14.2</span> Official requirement check</h3>
+<section id="official-requirement-check" class="level3" data-number="14.1">
+<h3 data-number="14.1" class="anchored" data-anchor-id="official-requirement-check"><span class="header-section-number">14.1</span> Official requirement check</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -4179,8 +4173,8 @@ Operational_Effectiveness    0.6    1.0</code></pre>
 </tbody>
 </table>
 </section>
-<section id="executable-analysis-script" class="level3" data-number="14.3">
-<h3 data-number="14.3" class="anchored" data-anchor-id="executable-analysis-script"><span class="header-section-number">14.3</span> Executable analysis script</h3>
+<section id="executable-analysis-script" class="level3" data-number="14.2">
+<h3 data-number="14.2" class="anchored" data-anchor-id="executable-analysis-script"><span class="header-section-number">14.2</span> Executable analysis script</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(haven)</span>
 <span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(lavaan)</span>
 <span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(knitr)</span>
@@ -4349,8 +4343,8 @@ Operational_Effectiveness    0.6    1.0</code></pre>
 <span id="cb53-166"><a href="#cb53-166" aria-hidden="true" tabindex="-1"></a>                   <span class="at">htmt2 =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb53-167"><a href="#cb53-167" aria-hidden="true" tabindex="-1"></a>unity_comparison <span class="ot">&lt;-</span> <span class="fu">lavTestLRT</span>(fit, fit_unity)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="import-metadata-and-runtime" class="level3" data-number="14.4">
-<h3 data-number="14.4" class="anchored" data-anchor-id="import-metadata-and-runtime"><span class="header-section-number">14.4</span> Import metadata and runtime</h3>
+<section id="import-metadata-and-runtime" class="level3" data-number="14.3">
+<h3 data-number="14.3" class="anchored" data-anchor-id="import-metadata-and-runtime"><span class="header-section-number">14.3</span> Import metadata and runtime</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(<span class="fu">metadata</span>(raw))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
